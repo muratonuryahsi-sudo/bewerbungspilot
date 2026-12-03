@@ -25,6 +25,7 @@ Bei `false` kurz `ko_grund` angeben (z. B. „nur Master“, „Hamburg, kein Hy
 | `referral` | `true`, wenn eine Empfehlung oder ein Referral-Link existiert |
 | `deadline` | Bewerbungsfrist JJJJ-MM-TT, nur wenn in der Anzeige genannt |
 | `staerken`, `luecken` | je 1–3 kurze Punkte, Lücken ehrlich |
+| `begriffe` | optional, Fachbegriffe aus Aufgaben und Anforderungen der Anzeige (Tools, Sprachen, Methoden), für `tools/upskill.py` |
 
 Gewichte im Werkzeug: Fach 35 %, Richtung 30 % (Wert des Bereichs aus `einstellungen.json` → `rank.richtung`, fehlt er 60), Erfahrung 20 %, Chance 15 % (60, mit Referral 100).
 
@@ -36,5 +37,6 @@ Bänder: ab 75 sehr gut, 60–74 gut, 45–59 prüfen, darunter eher nicht. Fris
   "ko": {"studiengang": true, "ort": true, "umfang": true, "abschluss": true, "sprache": null},
   "muss_gesamt": 5, "muss_erfuellt": 4, "bereich": "ki", "erfahrung": 60, "referral": false,
   "deadline": "2027-01-15",
-  "staerken": ["Python und FastAPI aus Studienprojekt"], "luecken": ["kein Azure"]}]
+  "staerken": ["Python und FastAPI aus Studienprojekt"], "luecken": ["kein Azure"],
+  "begriffe": ["Python", "FastAPI", "Azure", "Scrum"]}]
 ```

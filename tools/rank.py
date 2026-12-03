@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Suchergebnisse prüfen, punkten und merken (Regeln: docs/passung_regeln.md).
   rank.py neu <kandidaten.json>        # [{firma, titel, url?, ort?, art?, deadline?}] ins Gedächtnis aufnehmen
-  rank.py bewerten <bewertung.json>    # [{key, ko{...}, muss_gesamt, muss_erfuellt, bereich, erfahrung, referral, ...}]
+  rank.py bewerten <bewertung.json>    # [{key, ko{...}, muss_gesamt, muss_erfuellt, bereich, erfahrung, referral, begriffe?, ...}]
   rank.py liste [--top N] [--heute JJJJ-MM-TT]   # Rangliste, auch nach recherche/<heute>_ranking.md
   rank.py status <key> <uebersprungen|beworben|neu>
 Gedächtnis: <Datenordner>/recherche/stellen.json. Richtungswerte: einstellungen.json -> rank.richtung.

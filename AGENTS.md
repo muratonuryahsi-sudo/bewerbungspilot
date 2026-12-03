@@ -14,6 +14,7 @@ Fehlt `einstellungen.json` oder steht dort `"eingerichtet": false`, dann ZUERST 
 - `skills/bewerbung/SKILL.md` – Jobsuche, neue Stelle bewerten, Anschreiben, Formular, Tracker, Mail-Abgleich.
 - `skills/interview/SKILL.md` – Vorstellungsgespräch vorbereiten (Paket pro Stufe) und Probegespräch.
 - `skills/nachfassen/SKILL.md` – Nachfragen bei stillen Bewerbungen, alte als „keine Antwort“ abhaken, Ergebnis und Feedback festhalten.
+- `skills/upskill/SKILL.md` – wiederkehrende Lücken aus allen Anzeigen, Lernplan mit Nachweis nach `upskill.md`.
 Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (beides Links auf `skills/`). Kennt dein Agent keine Skills, lies die Datei direkt, wenn die Person "einrichtung" oder "bewerbung" sagt oder einen Stellenlink schickt.
 
 ## Dateien
@@ -25,6 +26,7 @@ Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (b
 - `bewerbungen/<datum>_<firma>_<stelle>/` – pro Bewerbung stellenanzeige.md, anschreiben_spec.json, Anschreiben (.tex + PDF), optional cv_spec.json, cv.tex + cv.pdf.
 - `docs/anschreiben_regeln.md` – Regeln fürs Anschreiben (Aufbau, Anti-KI, Prüfliste). Vor jedem Anschreiben lesen. `docs/anschreiben_protokoll.md` ist nur der Hintergrund (Recherche), nicht jedes Mal lesen.
 - `star.md` – gesammelte STAR-Beispiele für Gespräche (nur lokal).
+- `upskill.md` – Lernplan aus wiederkehrenden Lücken, ältere Fassungen in `upskill_alt/` (nur lokal). `begriffe.lokal.json` ergänzt den Wortschatz `vorlagen/begriffe.json`.
 - `bewerbungen/<dir>/interview/` – kontext.md (erzeugt) und vorbereitung_<stufe>.md je Gesprächsrunde.
 - `docs/dach_bewerbungsprozess.md` – Ablauf, Gespräch, Nachfassen, ATS und aktuelle Zahlen (Mindestlohn, Werkstudent-Regeln, Gehälter) für DACH.
 - `cv_daten.json` – deine Fakten mit Tags und Varianten für `tools/cv.py` (nur lokal).
@@ -39,6 +41,7 @@ Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (b
 - `tools/ats.py <pdf>...` – prüft PDFs wie ein Bewerberportal (Textlayer, E-Mail/Telefon lesbar, Standardüberschriften, Datumsformat, Ligaturen, Schriften, Größe, aktive Inhalte). Läuft automatisch in `cv.py`, `anschreiben.py` und `stage.py`.
 - `tools/review.py paket|uebernehmen <dir>` – unabhängiger Review des Anschreibens. Paket für den Reviewer (agy, Claude-Subagent `.claude/agents/anschreiben-reviewer.md` oder selbst nach `docs/review_auftrag.md`), Änderungen nur übernehmen, wenn eindeutig, belegt und ohne neuen Lint-Fehler. Sicherung in `<dir>/review/`.
 - `tools/nachfassen.py` – listet fällige Nachfragen und Abhak-Kandidaten nach DACH-Fristen, schreibt nichts.
+- `tools/upskill.py [--min N] [--alle] [--json]` – zählt Fachbegriffe aus `bewerbungen/*/stellenanzeige.md` und `recherche/stellen.json` (Feld `begriffe`) gegen das Profil, Wortschatz `vorlagen/begriffe.json` plus `begriffe.lokal.json`. Schreibt nichts.
 - `tools/anschreiben.py <anschreiben_spec.json> [--force]` – Anschreiben prüfen (`tools/anschreiben_lint.py`: Floskeln, Gedankenstrich, Doppelpunkt, Platzhalter, Wortzahl, Firma, Zahlen), escapen, bauen (tectonic, 1 Seite, keine Links/aktiven Inhalte), PDF in den Unterlagen-Ordner legen. Fehler brechen ab, Warnungen nur zeigen.
 - `tools/cv.py <cv_spec.json>` – CV pro Stelle aus `cv_daten.json` bauen (Varianten und Stichpunkt-Auswahl nach Fokus-Tags und Begriffen aus der Anzeige, optional neu formulierte Texte aus den echten Fakten, Schutz gegen erfundene Begriffe und Zahlen, 1 Seite, DE/EN), nach `bewerbungen/<dir>/cv.pdf` und in `cv_ordner`.
 - `tools/stage.py [--cv <dir>] [Anschreiben.pdf]` / `tools/stage.py clean` – Uploads nach `.upload/` kopieren (mit `--cv` den CV dieser Stelle) / aufräumen.

@@ -13,6 +13,9 @@ unterlagen
 __pycache__/
 cv_daten.json
 star.md
+upskill.md
+upskill_alt/
+begriffe.lokal.json
 # Zeiger auf einen Datenordner außerhalb des Repos und lokale Agent-Notizen
 .daten
 CLAUDE.local.md

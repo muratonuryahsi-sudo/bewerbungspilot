@@ -150,7 +150,7 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | Datei / Ordner | Zweck |
 |---|---|
 | `AGENTS.md` | Regeln für jeden Agenten (`CLAUDE.md` und `GEMINI.md` verweisen darauf) |
-| `skills/einrichtung`, `skills/bewerbung`, `skills/interview`, `skills/nachfassen` | Die Abläufe, verlinkt nach `.claude/skills` und `.agents/skills` |
+| `skills/einrichtung`, `skills/bewerbung`, `skills/interview`, `skills/nachfassen`, `skills/upskill` | Die Abläufe, verlinkt nach `.claude/skills` und `.agents/skills` |
 | `tools/anschreiben.py` + `anschreiben_lint.py` | Anschreiben prüfen und als PDF bauen |
 | `tools/cv.py` | Lebenslauf pro Stelle aus `cv_daten.json` |
 | `tools/interview.py` | Kontext für die Gesprächsvorbereitung bündeln |
@@ -159,6 +159,7 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | `tools/review.py` | Zweiter, unabhängiger Leser fürs Anschreiben (Gemini, Claude-Subagent oder Checkliste) |
 | `tools/rank.py` | Suchergebnisse prüfen, punkten, merken (nichts doppelt vorschlagen) |
 | `tools/nachfassen.py` | Wo nachfragen, was abhaken (DACH-Fristen) |
+| `tools/upskill.py`, `vorlagen/begriffe.json` | Welche Fähigkeiten in den Anzeigen immer wieder fehlen |
 | `tools/stage.py`, `tools/gesendet.py` | Uploads bereitstellen, nach dem Senden archivieren |
 | `docs/` | Regeln zum Anschreiben, DACH-Bewerbungsprozess |
 | `vorlagen/` | Vorlagen für Profil, Einstellungen, Anschreiben und CV |
