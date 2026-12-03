@@ -46,7 +46,7 @@ def kontext(ordner, stufe="erstgespraech"):
         if inhalt is None:
             fehlt.append(datei)
         else:
-            teile.append(f"## {titel}\n\n{inhalt}")
+            teile.append(f"## {titel}\n\n" + re.sub(r"(?m)^(#{1,5}) ", r"#\1 ", inhalt))
 
     abschnitt("Tracker", "\n".join(f"- {k}: {e.get(k, '')}" for k in
                                    ("firma", "stelle", "art", "status", "datum", "update", "notiz")), "bewerbungen.json")
