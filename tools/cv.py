@@ -246,7 +246,7 @@ def bauen(spec, E, root, info=None):
     if spec.get("skills"):
         byid = {s["id"]: s for s in daten["skills"]}
         daten["skills"] = [byid[i] for i in spec["skills"]]
-    vorlage = (root / "vorlagen/cv.tex").read_text(encoding="utf-8")
+    vorlage = (pathlib.Path(__file__).resolve().parent.parent / "vorlagen/cv.tex").read_text(encoding="utf-8")
 
     def passt(auswahl):
         with tempfile.TemporaryDirectory() as t:

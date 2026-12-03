@@ -18,7 +18,8 @@ def cv_pfad(E, cv_dir):
 
 def kopiere(E, U, extra, cv_dir=None):
     U.mkdir(exist_ok=True)
-    quellen = [cv_pfad(E, cv_dir) if cv_dir else E["unterlagen_ordner"] / E["lebenslauf"]]
+    standard = E["unterlagen_ordner"] / E.get("lebenslauf_unterordner", "") / E["lebenslauf"]  # optional Unterordner
+    quellen = [cv_pfad(E, cv_dir) if cv_dir else standard]
     quellen += [E["unterlagen_ordner"] / f for f in [*E["weitere_dokumente"], *extra]]
     for q in quellen:
         shutil.copy(q, U / q.name)

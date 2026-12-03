@@ -2,6 +2,10 @@
 
 Gilt für jeden Coding-Agenten (Claude Code, Codex, Gemini CLI …). Hier laufen alle Bewerbungen (Werkstudent, Praktikum, Abschlussarbeit) einer Person.
 
+## Datenordner
+Persönliche Dateien (alle unten genannten außer `docs/`, `portale.md`, `tools/`) liegen im **Datenordner**. `python3 tools/einstellungen.py` gibt ihn aus. Er ist entweder dieses Repo (Standard) oder ein Ordner außerhalb, eingetragen in `.daten` (eine Zeile mit dem Pfad) oder in `BEWERBUNGSPILOT_DATEN`. Pfade wie `profil.md` oder `bewerbungen/<dir>/` gelten relativ zum Datenordner, Pfade wie `tools/`, `docs/`, `vorlagen/` relativ zum Repo. `CLAUDE.local.md` und `portale.lokal.md` (falls vorhanden) sind persönliche Regeln und Portal-Notizen, ebenfalls nie committen.
+Commit-Schutz einmal pro Klon aktivieren: `git config core.hooksPath tools/hooks` (stoppt Commits mit persönlichen Dateien, E-Mail, Telefon oder Straße).
+
 ## Zuerst prüfen
 Fehlt `einstellungen.json` oder steht dort `"eingerichtet": false`, dann ZUERST die Einrichtung machen (Skill `einrichtung`, Datei `skills/einrichtung/SKILL.md`). Vorher keine Bewerbung starten.
 
@@ -21,7 +25,7 @@ Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (b
 - `cv_daten.json` – deine Fakten mit Tags und Varianten für `tools/cv.py` (nur lokal).
 - `recherche/` – Ergebnisse der Jobsuche.
 - `portale.md` – Ablauf und Eigenheiten je Bewerbungsportal. Vor jedem Formular lesen, Neues ergänzen.
-- Alle persönlichen Dateien stehen in `.gitignore` und werden nie committet.
+- Alle persönlichen Dateien stehen in `.gitignore` und werden nie committet. Mit Datenordner außerhalb des Repos liegen sie gar nicht erst im Repo.
 
 ## Werkzeuge
 - `tools/track.py add|set|rm ...` – Tracker ändern und Übersicht neu erzeugen. Bei `add` den Ordner als 6. Argument mitgeben.

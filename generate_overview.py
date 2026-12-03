@@ -3,7 +3,14 @@
 import json, html, datetime, pathlib, re, subprocess
 from zoneinfo import ZoneInfo
 
+import sys
+# Datenordner: Argument, sonst tools/einstellungen.py (BEWERBUNGSPILOT_DATEN / .daten), sonst dieser Ordner
 ROOT = pathlib.Path(__file__).resolve().parent
+if len(sys.argv) > 1:
+    ROOT = pathlib.Path(sys.argv[1]).expanduser().resolve()
+elif (ROOT / "tools/einstellungen.py").exists():
+    sys.path.insert(0, str(ROOT / "tools"))
+    from einstellungen import DATEN as ROOT
 P = ROOT / "bewerbungen.json"
 data = json.loads(P.read_text(encoding="utf-8")) if P.exists() else []
 E = ROOT / "einstellungen.json"

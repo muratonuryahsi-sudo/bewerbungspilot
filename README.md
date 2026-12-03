@@ -102,7 +102,7 @@ uebersicht.html               ← Dashboard aller Bewerbungen mit Status
 | ✅ **Nur echte Fakten** | Alles kommt aus deinem Profil. Fehlt dir eine Anforderung, wird nichts erfunden. Das CV-Tool lehnt neue Zahlen und unbekannte Tools sogar ab. |
 | ✋ **Du hast das letzte Wort** | Kein Absenden ohne dein „senden“. Logins, Einwilligungen und CAPTCHAs machst immer du. |
 | 🧹 **Kein KI-Sound** | Anschreiben werden automatisch auf Floskeln, KI-typische Wörter und Platzhalter geprüft. Fehler stoppen den Bau. |
-| 🔒 **Privat** | Profil, Unterlagen und Tracker bleiben auf deinem Rechner und landen nie im Repo. |
+| 🔒 **Privat** | Profil, Unterlagen und Tracker bleiben auf deinem Rechner. Auf Wunsch in einem eigenen Ordner außerhalb des Repos, dazu ein Commit-Schutz gegen versehentliches Hochladen. |
 | ⚡ **Sparsam** | Erst Eckdaten, dann Arbeit. Passt eine Stelle nicht, erfährst du es sofort. |
 
 ## Schnellstart
@@ -159,6 +159,26 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | `vorlagen/` | Vorlagen für Profil, Einstellungen, Anschreiben und CV |
 | `portale.md` | Erfahrungen mit Portalen (Workday, SuccessFactors, StepStone, Taleo …) |
 | `profil.md`, `cv_daten.json`, `einstellungen.json`, `bewerbungen*` | Deine Daten, nur lokal (`.gitignore`) |
+| `tools/hooks/pre-commit` | Commit-Schutz gegen persönliche Dateien und Kontaktdaten |
+
+</details>
+
+<details>
+<summary><b>🔒 Daten außerhalb des Repos (empfohlen, wenn du selbst mitentwickelst)</b></summary>
+
+<br/>
+
+Code und Daten lassen sich trennen. Das Repo enthält dann nur Tools und Regeln, deine Daten liegen in einem eigenen Ordner und können gar nicht versehentlich committet werden.
+
+```bash
+mkdir -p ~/bewerbung-daten && echo ~/bewerbung-daten > .daten
+```
+
+```bash
+git config core.hooksPath tools/hooks
+```
+
+Alle Tools lesen und schreiben dann dort (`python3 tools/einstellungen.py` zeigt den Ordner). Alternativ die Umgebungsvariable `BEWERBUNGSPILOT_DATEN` setzen. Persönliche Agent-Regeln gehören in `CLAUDE.local.md`, persönliche Portal-Notizen in `portale.lokal.md`, beides steht in `.gitignore`.
 
 </details>
 

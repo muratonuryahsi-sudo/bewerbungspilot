@@ -16,6 +16,7 @@ So vorgehen:
 
 ## Schritt 1 – Begrüßung und Überblick
 Kurz erklären, was der Bewerbungspilot macht (Stellen finden und prüfen, Anschreiben als PDF, Formulare ausfüllen, Tracker mit Übersicht) und dass die Einrichtung ca. 15–20 Minuten dauert. Hinweis, dass alle persönlichen Daten nur lokal bleiben (stehen in .gitignore).
+Zuerst fragen, wo die persönlichen Daten liegen sollen. Standard ist dieses Repo (per `.gitignore` geschützt). Sicherer ist ein eigener Ordner außerhalb, z. B. `~/bewerbung-daten`. Dann den Ordner anlegen, den Pfad als einzige Zeile in `.daten` schreiben und `git config core.hooksPath tools/hooks` ausführen. Alle folgenden Dateien entstehen im Datenordner (`python3 tools/einstellungen.py` zeigt ihn).
 Falls noch nicht vorhanden: `vorlagen/profil.beispiel.md` → `profil.md` und `vorlagen/einstellungen.beispiel.json` → `einstellungen.json` kopieren.
 
 ## Schritt 2 – Welcher Agent und welche Werkzeuge?

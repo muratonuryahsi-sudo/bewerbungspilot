@@ -7,11 +7,12 @@ spec (bewerbungen/<dir>/anschreiben_spec.json):
 LaTeX-Sonderzeichen (& % # _ $) werden automatisch escaped, schon escapte (\\&) bleiben unverändert.
 Prüft den Text vorher (tools/anschreiben_lint.py, Regeln in docs/anschreiben_regeln.md). Fehler brechen ab,
 mit --force wird trotzdem gebaut. Baut mit tectonic, prüft 1 Seite und keine /URI /Annots /OpenAction,
-legt .tex+PDF in bewerbungen/<dir>/ und das PDF oben in den Unterlagen-Ordner.
+legt .tex+PDF in <Datenordner>/bewerbungen/<dir>/ und das PDF oben in den Unterlagen-Ordner.
 """
 import json, re, sys, subprocess, shutil, pathlib, datetime
 from anschreiben_lint import pruefe, bereinige
 
+CODE = pathlib.Path(__file__).resolve().parent.parent  # Vorlagen liegen im Repo, Daten unter root
 MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
           "November", "Dezember"]
 
@@ -72,7 +73,7 @@ def bauen(s, E, root, force=False):
         warn.insert(0, f"{entfernt} unsichtbare Zeichen entfernt (Zero-Width, Sonderleerzeichen o. ä.)")
     if fehler and not force:
         return None, fehler, warn
-    tex = baue_tex(s, E, (root / "vorlagen/anschreiben.tex").read_text(encoding="utf-8"))
+    tex = baue_tex(s, E, (CODE / "vorlagen/anschreiben.tex").read_text(encoding="utf-8"))
     d = root / "bewerbungen" / s["dir"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "anschreiben.tex").write_text(tex, encoding="utf-8")

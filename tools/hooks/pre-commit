@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Schutz vor versehentlichem Commit persönlicher Daten.
+Aktivieren (einmal pro Klon):  git config core.hooksPath tools/hooks
+Blockiert Dateien wie profil.md, bewerbungen/ ... und Inhalte mit E-Mail, Telefon oder Straße aus einstellungen.json."""
+import json, pathlib, re, subprocess, sys
+
+repo = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+sys.path.insert(0, str(repo / "tools"))
+from einstellungen import DATEN
+
+PRIVAT = re.compile(r"^(profil\.md|einstellungen\.json|cv_daten\.json|bewerbungen\.(json|md)|uebersicht\.html|"
+                    r"bewerbungen/|recherche/|unterlagen|\.upload/|\.daten$|CLAUDE\.local\.md$|portale\.lokal\.md$)")
+dateien = subprocess.check_output(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"], text=True).split()
+fehler = [f"{f} ist eine persönliche Datei" for f in dateien if PRIVAT.match(f)]
+
+e = DATEN / "einstellungen.json"
+werte = []
+if e.exists():
+    E = json.loads(e.read_text(encoding="utf-8"))
+    werte = [str(E[k]).strip() for k in ("email", "telefon", "strasse") if str(E.get(k, "")).strip()]
+    tel = re.sub(r"\D", "", E.get("telefon", ""))
+    if len(tel) >= 8:
+        werte.append(tel[-8:])
+if werte:
+    diff = subprocess.check_output(["git", "diff", "--cached", "-U0", "--no-color"], text=True, errors="replace")
+    plus = "\n".join(z[1:] for z in diff.splitlines() if z.startswith("+") and not z.startswith("+++"))
+    flach = re.sub(r"\D", "", plus)
+    for w in werte:
+        if w in plus or (w.isdigit() and w in flach):
+            fehler.append(f"Commit enthält persönliche Angabe aus einstellungen.json ({w[:3]}…)")
+
+if fehler:
+    print("Commit gestoppt:\n  " + "\n  ".join(fehler), file=sys.stderr)
+    sys.exit(1)

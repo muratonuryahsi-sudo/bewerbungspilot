@@ -20,6 +20,13 @@ class Stage(unittest.TestCase):
         self.assertEqual(stage.kopiere(self.E, U, []), ["Lebenslauf.pdf", "Noten.pdf"])
         self.assertEqual((U / "Lebenslauf.pdf").read_text(), "standard")
 
+    def test_standard_cv_aus_unterordner(self):
+        (self.E["unterlagen_ordner"] / "CV_ohne_Links").mkdir()
+        (self.E["unterlagen_ordner"] / "CV_ohne_Links/Lebenslauf.pdf").write_text("unterordner")
+        U = self.t / ".upload"
+        stage.kopiere(dict(self.E, lebenslauf_unterordner="CV_ohne_Links"), U, [])
+        self.assertEqual((U / "Lebenslauf.pdf").read_text(), "unterordner")
+
     def test_cv_option_nimmt_stellen_cv(self):
         U = self.t / ".upload"
         stage.kopiere(self.E, U, [], "job1")

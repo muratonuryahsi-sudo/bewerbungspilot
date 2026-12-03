@@ -5,7 +5,8 @@
   track.py rm "<firma>" "<stelle-teil>"
 """
 import json, sys, subprocess, datetime, pathlib
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from einstellungen import ROOT, CODE
 P = ROOT / "bewerbungen.json"
 d = json.loads(P.read_text(encoding="utf-8")) if P.exists() else []
 today = datetime.date.today().isoformat()
@@ -26,4 +27,4 @@ elif cmd == "rm":
     assert len(m) == 1, f"{len(m)} Treffer"
     d.remove(m[0])
 P.write_text("[\n" + ",\n".join(" " + json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in d) + "\n]\n", encoding="utf-8")
-subprocess.run([sys.executable, str(ROOT / "generate_overview.py")], check=True)
+subprocess.run([sys.executable, str(CODE / "generate_overview.py"), str(ROOT)], check=True)

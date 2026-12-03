@@ -5,7 +5,8 @@
 #   agy.sh recherche "<auftrag>" <out.md>      -> Jobsuche, Tabelle mit geprüften Links
 #   agy.sh anzeige <url|titel+firma> <out.md>   -> Stellenanzeige als Markdown (Aufgaben/Profil/Angebot)
 #   agy.sh frei "<prompt>" <out.md>            -> beliebiger Auftrag
-J="$(cd "$(dirname "$0")/.." && pwd)"; PROFIL="$(cat "$J/profil.md")"; JSON="$(cat "$J/bewerbungen.json")"
+J="$(cd "$(dirname "$0")/.." && pwd)"; D="$(python3 "$J/tools/einstellungen.py")" || exit 1  # J = Repo, D = Datenordner
+PROFIL="$(cat "$D/profil.md")"; JSON="$(cat "$D/bewerbungen.json" 2>/dev/null || echo "[]")"
 mode="$1"; shift
 case "$mode" in
 eckdaten) P="Rufe $1 ab. Antworte NUR mit diesen 6 Zeilen, ohne Einleitung:
