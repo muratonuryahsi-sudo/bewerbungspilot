@@ -97,6 +97,18 @@ class Lint(unittest.TestCase):
 
 
 class Escape(unittest.TestCase):
+    def test_kopie_aus_anzeige_warnt(self):
+        anzeige = "Du unterstützt das Team bei der Migration auf moderne Architekturen und SwiftUI."
+        text = GUT + " Ich unterstütze das Team bei der Migration auf moderne Architekturen gern."
+        _, w = lint(text, anzeige=anzeige)
+        self.assertTrue(any("aus der Anzeige übernommen" in x for x in w), w)
+
+    def test_kurze_ueberschneidung_ok(self):
+        anzeige = "Du unterstützt das Team bei der Migration auf moderne Architekturen und SwiftUI."
+        text = GUT + " Ich helfe gern bei der Migration auf moderne Systeme."
+        _, w = lint(text, anzeige=anzeige)
+        self.assertFalse(any("aus der Anzeige übernommen" in x for x in w), w)
+
     def test_idempotent(self):
         self.assertEqual(A.latex_escape("Q & A"), "Q \\& A")
         self.assertEqual(A.latex_escape("Q \\& A"), "Q \\& A")

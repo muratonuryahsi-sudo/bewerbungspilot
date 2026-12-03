@@ -86,6 +86,27 @@ def zahlen(s):
     return set(re.findall(r"\d+(?:[.,]\d+)?", _ohne_datum(s)))
 
 
+KOPIE_WOERTER = 6
+
+
+def kopien(text, anzeige, n=KOPIE_WOERTER, maximal=3):
+    """Wortfolgen ab n Wörtern, die wörtlich in der Anzeige stehen (je Fundstelle die längste)."""
+    if not anzeige:
+        return []
+    t, a = _norm(text).split(), " " + _norm(anzeige) + " "
+    treffer, i = [], 0
+    while i <= len(t) - n and len(treffer) < maximal:
+        j = i + n
+        if f" {' '.join(t[i:j])} " in a:
+            while j < len(t) and f" {' '.join(t[i:j + 1])} " in a:
+                j += 1
+            treffer.append(" ".join(t[i:j]))
+            i = j
+        else:
+            i += 1
+    return treffer
+
+
 def _saetze(absatz):
     return [x for x in re.split(r"(?<=[.!?])\s+", absatz.strip()) if x]
 
@@ -137,6 +158,8 @@ def pruefe(text, firma="", lang="de", profil="", anzeige=""):
         w.append("Zu viele Sätze mit 'Ich' am Anfang (höchstens 2, nie direkt hintereinander)")
     if absaetze and re.search(r"\b(w(ü|u)rde|k(ö|o)nnte|h(ä|a)tte|would|could)\b", absaetze[-1].lower()):
         w.append("Konjunktiv im Schlusssatz, besser Indikativ")
+    for k in kopien(text, anzeige):
+        w.append(f"aus der Anzeige übernommen: '{k}'")
     if profil:
         erlaubt = zahlen(profil) | zahlen(anzeige)
         neu = sorted(zahlen(text) - erlaubt)
