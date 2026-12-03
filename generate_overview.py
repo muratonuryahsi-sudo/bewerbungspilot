@@ -129,33 +129,42 @@ def kennzahlen_html():
                        f'style="width:{100 * v / n:.0f}%"></span></span><span class="bv">{v}</span></div>'
                        for l, v in zeilen)
 
-    def tabelle(titel, g):
-        if not g:
-            return ""
-        z = "".join(f'<tr class="{"klein" if x["hinweis"] else ""}" title="{esc(x["hinweis"] or "")}">'
-                    f'<td class="w">{esc(str(x["wert"]))}</td><td>{x["gesendet"]}</td><td>{x["basis"]}</td>'
-                    f'<td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td></tr>' for x in g)
-        return (f'<div class="kt"><h3>{esc(titel)}</h3><table><tr><th></th><th title="gesendet">Ges.</th>'
-                f'<th title="Basis für Quoten">Basis</th><th title="Antwortquote">Antw.</th>'
-                f'<th title="Gesprächsquote">Gespr.</th></tr>{z}</table></div>')
+    def vergleich(gruppen):
+        z = []
+        for titel, g in gruppen:
+            if not g:
+                continue
+            z.append(f'<tr class="gk"><th colspan="5" scope="rowgroup">{esc(titel)}</th></tr>')
+            for x in g:
+                k = ' class="klein" title="zu wenig Daten"' if x["hinweis"] else ""
+                z.append(f'<tr{k}><td class="w">{esc(str(x["wert"]))}</td><td>{x["gesendet"]}</td><td>{x["basis"]}</td>'
+                         f'<td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td></tr>')
+        k = lambda lang, kurz: f'<span class="lang">{lang}</span><span class="kurz">{kurz}</span>'
+        return ('<div class="kv"><table><thead><tr><th class="w">Gruppe</th>'
+                f'<th>{k("Gesendet", "Ges.")}</th>'
+                '<th title="Bewerbungen mit Antwort oder älter als 21 Tage">Basis</th>'
+                f'<th>{k("Antwort", "Antw.")}</th><th>{k("Gespräch", "Gespr.")}</th></tr></thead><tbody>{"".join(z)}</tbody></table></div>')
 
     def zeit(w, name):
         return f"<p>Bis {name}: Median {w['median']:g} Tage ({w['min']}–{w['max']}, n={w['n']})</p>" if w["n"] else ""
 
     t, t90 = a["trichter"], a90["trichter"]
-    band = a["gruppen"]["band"]
-    kal = (tabelle("Rank-Band (Kalibrierung)", band) if any(x["wert"] != "unbekannt" for x in band)
-           else '<div class="kt"><h3>Rank-Band (Kalibrierung)</h3><p>Noch keine Rank-Daten zu beworbenen Stellen.</p></div>')
+    gr = a["gruppen"]
+    gruppen = [("Referral", gr["referral"]), ("Art", gr["art"]), ("Anschreiben", gr["anschreiben"]),
+               ("Review", gr["review"]), ("Größe", gr["groesse"]), ("Monat (letzte 6)", gr["monat"][:6])]
+    if any(x["wert"] != "unbekannt" for x in gr["band"]):
+        gruppen.append(("Rank-Band (Kalibrierung)", gr["band"]))
+    kal = "" if any(x["wert"] != "unbekannt" for x in gr["band"]) else \
+        '<p class="hint">Rank-Band (Kalibrierung): noch keine Rank-Daten zu beworbenen Stellen.</p>'
     return (f'<details class="kz" open><summary><h2>Kennzahlen</h2></summary><div class="card kc">'
             f'<div class="kg"><div><h3>Alle ({t["gesendet"]})</h3>{balken(t)}</div>'
             f'<div><h3>Letzte 90 Tage ({t90["gesendet"]})</h3>{balken(t90)}</div>'
             f'<div><h3>Antwortzeit</h3>{zeit(a["antwortzeit"]["absage"], "Absage")}'
-            f'{zeit(a["antwortzeit"]["gespraech"], "Gespräch")}'
-            f'<p class="hint">Quoten nur aus Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). Graue Zeilen haben Basis unter {kz.MINDEST} und keine Quote (zu wenig Daten). Zusammenhang, keine Ursache.</p></div></div>'
-            f'<div class="kg">{tabelle("Referral", a["gruppen"]["referral"])}{tabelle("Art", a["gruppen"]["art"])}'
-            f'{tabelle("Anschreiben", a["gruppen"]["anschreiben"])}{tabelle("Review", a["gruppen"]["review"])}'
-            f'{tabelle("Größe", a["gruppen"]["groesse"])}{tabelle("Monat", a["gruppen"]["monat"][:6])}{kal}</div>'
-            f'</div></details>')
+            f'{zeit(a["antwortzeit"]["gespraech"], "Gespräch")}</div></div>'
+            f'<h3>Vergleich</h3>{vergleich(gruppen)}'
+            f'<p class="hint">Quoten nur aus Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). '
+            f'Graue Zeilen haben eine Basis unter {kz.MINDEST} und deshalb keine Quote. Zusammenhang, keine Ursache.</p>'
+            f'{kal}</div></details>')
 
 
 head = "<tr><th>Datum</th><th>Firma / Stelle</th><th>Art</th><th>Status</th><th>Update</th><th>Notiz</th></tr>"
@@ -202,19 +211,31 @@ details.more summary::before {{ content:"▸ "; }} details.more[open] summary::b
 .letter {{ white-space:pre-wrap; line-height:1.5; }}
 details.kz summary {{ list-style:none; cursor:pointer; }} details.kz summary::-webkit-details-marker {{ display:none; }}
 details.kz summary h2 {{ display:inline-block; }}
-.kc {{ padding:18px 20px; }} .kc h3 {{ font-size:14px; margin:0 0 8px; }} .kc p {{ margin:4px 0; font-size:13px; }}
-.kg {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px 28px; margin-bottom:20px; }}
+.kc {{ padding:20px clamp(14px, 3vw, 24px); }} .kc h3 {{ font-size:14px; margin:0 0 10px; }}
+.kc p {{ margin:4px 0; font-size:13px; }}
+.kg {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:20px 32px; margin-bottom:28px; }}
 .kg > div {{ min-width:0; }}
-.bar {{ display:grid; grid-template-columns:90px 1fr 36px; align-items:center; gap:8px; font-size:13px; margin:4px 0; }}
-.bl {{ color:var(--muted); }} .bv {{ text-align:right; font-variant-numeric:tabular-nums; }}
+.bar {{ display:grid; grid-template-columns:minmax(70px, 90px) minmax(0, 1fr) 32px; align-items:center; gap:8px; font-size:13px; margin:5px 0; }}
+.bl {{ color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+.bv {{ text-align:right; font-variant-numeric:tabular-nums; }}
 .bt {{ background:var(--plan-bg); border-radius:6px; height:10px; overflow:hidden; }}
 .bf {{ display:block; height:100%; background:var(--open); }}
-.kt {{ overflow-x:auto; }}
-.kt table {{ font-size:13px; width:100%; table-layout:fixed; }}
-.kt th, .kt td {{ padding:4px 6px; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }}
-.kt th:first-child, .kt td.w {{ text-align:left; width:38%; overflow:hidden; text-overflow:ellipsis; }}
-.kt tr.klein td {{ color:var(--muted); }}
+.kv {{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-bottom:12px; max-width:760px; }}
+.kv table {{ font-size:13px; }}
+.kv .kurz {{ display:none; }}
+.kv th, .kv td {{ padding:7px 12px; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; border-bottom:1px solid var(--line); }}
+.kv thead th {{ font-size:12px; }}
+.kv .w {{ text-align:left; width:40%; }}
+.kv tr.gk th {{ text-align:left; color:var(--fg); font-weight:600; background:var(--bg); padding-top:10px; }}
+.kv tr.klein td {{ color:var(--muted); }}
+.kv tbody tr:last-child td {{ border-bottom:none; }}
 .hint {{ color:var(--muted); }}
+@media (max-width:520px) {{
+  .kv .lang {{ display:none; }} .kv .kurz {{ display:inline; }}
+  .kv th, .kv td {{ padding:6px 6px; font-size:12px; }}
+  .kv .w {{ width:auto; white-space:normal; overflow-wrap:anywhere; }}
+  .wrap {{ padding:28px 14px 48px; }}
+}}
 @media (max-width:760px) {{ .panes {{ grid-template-columns:1fr; min-width:0; }} }}
 </style></head><body><div class="wrap">
 <h1>Bewerbungen</h1><p class="sub">{html.escape(NAME)} · Stand {now}</p>

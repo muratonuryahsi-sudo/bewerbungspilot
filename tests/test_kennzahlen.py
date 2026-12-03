@@ -136,13 +136,17 @@ class Cli(unittest.TestCase):
         self.assertIn("zu wenig Daten", r.stdout)
 
     def test_overview_mit_kennzahlen(self):
-        (self.d / "bewerbungen.json").write_text(json.dumps([e("Absage", firma="<b>X</b>")]))
+        (self.d / "bewerbungen.json").write_text(json.dumps([e("Absage", firma="<b>X</b>", stelle="KI")]))
+        (self.d / "recherche").mkdir()
+        (self.d / "recherche/stellen.json").write_text(json.dumps([
+            dict(key="x", firma="<b>X</b>", titel="KI", status="beworben", band="gut")]))
         r = subprocess.run([sys.executable, str(ROOT / "generate_overview.py"), str(self.d)],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         h = (self.d / "uebersicht.html").read_text(encoding="utf-8")
         self.assertIn("Kennzahlen", h)
         self.assertNotIn("<b>X</b>", h)
+        self.assertIn("Rank-Band (Kalibrierung)", h)
 
 
 if __name__ == "__main__":
