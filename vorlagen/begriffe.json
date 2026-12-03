@@ -1,0 +1,664 @@
+{
+ "Python": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Java": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "JavaScript": {
+  "kategorie": "sprache",
+  "synonyme": [
+   "JS"
+  ]
+ },
+ "TypeScript": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "SQL": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "C#": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "C++": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Kotlin": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Swift": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Golang": {
+  "kategorie": "sprache",
+  "synonyme": [
+   "Go-Lang"
+  ]
+ },
+ "Rust": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "PHP": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Bash": {
+  "kategorie": "sprache",
+  "synonyme": [
+   "Shell-Skripte",
+   "Shell Scripting"
+  ]
+ },
+ "PowerShell": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "ABAP": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "VBA": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Scala": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "MATLAB": {
+  "kategorie": "sprache",
+  "synonyme": []
+ },
+ "Spring Boot": {
+  "kategorie": "framework",
+  "synonyme": [
+   "Spring"
+  ]
+ },
+ "FastAPI": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "Django": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "Flask": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "React": {
+  "kategorie": "framework",
+  "synonyme": [
+   "React.js",
+   "ReactJS"
+  ]
+ },
+ "Angular": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "Vue": {
+  "kategorie": "framework",
+  "synonyme": [
+   "Vue.js"
+  ]
+ },
+ "Node.js": {
+  "kategorie": "framework",
+  "synonyme": [
+   "NodeJS"
+  ]
+ },
+ ".NET": {
+  "kategorie": "framework",
+  "synonyme": [
+   "dotnet"
+  ]
+ },
+ "SwiftUI": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "Next.js": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "Tailwind CSS": {
+  "kategorie": "framework",
+  "synonyme": [
+   "Tailwind"
+  ]
+ },
+ "HTML": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "CSS": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "REST": {
+  "kategorie": "framework",
+  "synonyme": [
+   "REST-API",
+   "REST-APIs",
+   "RESTful"
+  ]
+ },
+ "GraphQL": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "gRPC": {
+  "kategorie": "framework",
+  "synonyme": []
+ },
+ "PostgreSQL": {
+  "kategorie": "daten",
+  "synonyme": [
+   "Postgres"
+  ]
+ },
+ "MySQL": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "MongoDB": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Oracle": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Power BI": {
+  "kategorie": "daten",
+  "synonyme": [
+   "PowerBI"
+  ]
+ },
+ "Tableau": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Looker": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Qlik": {
+  "kategorie": "daten",
+  "synonyme": [
+   "QlikSense",
+   "Qlik Sense"
+  ]
+ },
+ "Excel": {
+  "kategorie": "daten",
+  "synonyme": [
+   "MS Excel"
+  ]
+ },
+ "Pandas": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Spark": {
+  "kategorie": "daten",
+  "synonyme": [
+   "PySpark",
+   "Apache Spark"
+  ]
+ },
+ "Databricks": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Snowflake": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "ETL": {
+  "kategorie": "daten",
+  "synonyme": []
+ },
+ "Data Warehouse": {
+  "kategorie": "daten",
+  "synonyme": [
+   "Data-Warehouse",
+   "DWH"
+  ]
+ },
+ "Datenanalyse": {
+  "kategorie": "daten",
+  "synonyme": [
+   "Data Analytics",
+   "Datenauswertung"
+  ]
+ },
+ "Statistik": {
+  "kategorie": "daten",
+  "synonyme": [
+   "Statistics"
+  ]
+ },
+ "AWS": {
+  "kategorie": "cloud",
+  "synonyme": [
+   "Amazon Web Services"
+  ]
+ },
+ "Azure": {
+  "kategorie": "cloud",
+  "synonyme": [
+   "Microsoft Azure"
+  ]
+ },
+ "Google Cloud": {
+  "kategorie": "cloud",
+  "synonyme": [
+   "GCP"
+  ]
+ },
+ "Cloud": {
+  "kategorie": "cloud",
+  "synonyme": []
+ },
+ "SAP BTP": {
+  "kategorie": "cloud",
+  "synonyme": [
+   "BTP",
+   "Business Technology Platform"
+  ]
+ },
+ "Git": {
+  "kategorie": "devops",
+  "synonyme": [
+   "GitHub",
+   "GitLab"
+  ]
+ },
+ "CI/CD": {
+  "kategorie": "devops",
+  "synonyme": [
+   "CI",
+   "CD",
+   "Continuous Integration"
+  ]
+ },
+ "GitHub Actions": {
+  "kategorie": "devops",
+  "synonyme": []
+ },
+ "Jenkins": {
+  "kategorie": "devops",
+  "synonyme": []
+ },
+ "Docker": {
+  "kategorie": "devops",
+  "synonyme": []
+ },
+ "Kubernetes": {
+  "kategorie": "devops",
+  "synonyme": [
+   "K8s"
+  ]
+ },
+ "Terraform": {
+  "kategorie": "devops",
+  "synonyme": []
+ },
+ "Linux": {
+  "kategorie": "devops",
+  "synonyme": [
+   "Unix"
+  ]
+ },
+ "Ansible": {
+  "kategorie": "devops",
+  "synonyme": []
+ },
+ "Microservices": {
+  "kategorie": "devops",
+  "synonyme": []
+ },
+ "Machine Learning": {
+  "kategorie": "ki",
+  "synonyme": [
+   "ML",
+   "maschinelles Lernen"
+  ]
+ },
+ "Deep Learning": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "LLM": {
+  "kategorie": "ki",
+  "synonyme": [
+   "LLMs",
+   "Large Language Models",
+   "Sprachmodelle",
+   "Sprachmodell",
+   "Large Language Model"
+  ]
+ },
+ "Generative AI": {
+  "kategorie": "ki",
+  "synonyme": [
+   "GenAI",
+   "generative KI",
+   "generativer AI",
+   "generative AI"
+  ]
+ },
+ "NLP": {
+  "kategorie": "ki",
+  "synonyme": [
+   "Natural Language Processing",
+   "Text Mining"
+  ]
+ },
+ "PyTorch": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "TensorFlow": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "scikit-learn": {
+  "kategorie": "ki",
+  "synonyme": [
+   "sklearn"
+  ]
+ },
+ "LangChain": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "RAG": {
+  "kategorie": "ki",
+  "synonyme": [
+   "Retrieval-Augmented Generation"
+  ]
+ },
+ "Prompt Engineering": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "Copilot Studio": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "Microsoft Copilot": {
+  "kategorie": "ki",
+  "synonyme": [
+   "M365 Copilot",
+   "Microsoft 365 Copilot"
+  ]
+ },
+ "OpenAI": {
+  "kategorie": "ki",
+  "synonyme": [
+   "ChatGPT",
+   "GPT"
+  ]
+ },
+ "Agenten": {
+  "kategorie": "ki",
+  "synonyme": [
+   "AI Agents",
+   "KI-Agenten",
+   "Agentic AI"
+  ]
+ },
+ "Computer Vision": {
+  "kategorie": "ki",
+  "synonyme": []
+ },
+ "BPMN": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "DMN": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "Camunda": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "UiPath": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "RPA": {
+  "kategorie": "prozess",
+  "synonyme": [
+   "Robotic Process Automation"
+  ]
+ },
+ "n8n": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "Power Automate": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "Power Apps": {
+  "kategorie": "prozess",
+  "synonyme": [
+   "PowerApps"
+  ]
+ },
+ "Power Platform": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "Zapier": {
+  "kategorie": "prozess",
+  "synonyme": []
+ },
+ "Prozessmanagement": {
+  "kategorie": "prozess",
+  "synonyme": [
+   "Process Management",
+   "BPM",
+   "Prozessmodellierung"
+  ]
+ },
+ "Low-Code": {
+  "kategorie": "prozess",
+  "synonyme": [
+   "Low Code",
+   "No-Code"
+  ]
+ },
+ "SAP": {
+  "kategorie": "sap",
+  "synonyme": []
+ },
+ "SAP S/4HANA": {
+  "kategorie": "sap",
+  "synonyme": [
+   "S/4HANA",
+   "S4HANA",
+   "HANA"
+  ]
+ },
+ "SAP Fiori": {
+  "kategorie": "sap",
+  "synonyme": [
+   "Fiori",
+   "SAPUI5",
+   "UI5"
+  ]
+ },
+ "SAP Analytics Cloud": {
+  "kategorie": "sap",
+  "synonyme": [
+   "SAC"
+  ]
+ },
+ "SAP MM": {
+  "kategorie": "sap",
+  "synonyme": []
+ },
+ "SAP SD": {
+  "kategorie": "sap",
+  "synonyme": []
+ },
+ "SAP FI": {
+  "kategorie": "sap",
+  "synonyme": [
+   "SAP FI/CO"
+  ]
+ },
+ "Jira": {
+  "kategorie": "office",
+  "synonyme": []
+ },
+ "Confluence": {
+  "kategorie": "office",
+  "synonyme": []
+ },
+ "PowerPoint": {
+  "kategorie": "office",
+  "synonyme": []
+ },
+ "SharePoint": {
+  "kategorie": "office",
+  "synonyme": []
+ },
+ "MS Office": {
+  "kategorie": "office",
+  "synonyme": [
+   "Microsoft Office",
+   "MS-Office",
+   "Office 365",
+   "Microsoft 365",
+   "M365"
+  ]
+ },
+ "Salesforce": {
+  "kategorie": "office",
+  "synonyme": []
+ },
+ "ServiceNow": {
+  "kategorie": "office",
+  "synonyme": []
+ },
+ "Testautomatisierung": {
+  "kategorie": "test",
+  "synonyme": [
+   "Test Automation",
+   "automatisierte Tests"
+  ]
+ },
+ "Selenium": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "Playwright": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "Cypress": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "JUnit": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "pytest": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "Tosca": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "Postman": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "ISTQB": {
+  "kategorie": "test",
+  "synonyme": []
+ },
+ "Unit-Tests": {
+  "kategorie": "test",
+  "synonyme": [
+   "Unit Tests",
+   "Unit Testing"
+  ]
+ },
+ "Scrum": {
+  "kategorie": "methode",
+  "synonyme": []
+ },
+ "Agile": {
+  "kategorie": "methode",
+  "synonyme": [
+   "agil",
+   "agile Methoden",
+   "agilen Methoden"
+  ]
+ },
+ "Kanban": {
+  "kategorie": "methode",
+  "synonyme": []
+ },
+ "SAFe": {
+  "kategorie": "methode",
+  "synonyme": []
+ },
+ "ITIL": {
+  "kategorie": "methode",
+  "synonyme": []
+ },
+ "UML": {
+  "kategorie": "methode",
+  "synonyme": []
+ },
+ "Requirements Engineering": {
+  "kategorie": "methode",
+  "synonyme": [
+   "Anforderungsmanagement",
+   "Anforderungsanalyse"
+  ]
+ },
+ "Projektmanagement": {
+  "kategorie": "methode",
+  "synonyme": [
+   "Project Management"
+  ]
+ },
+ "IT-Sicherheit": {
+  "kategorie": "methode",
+  "synonyme": [
+   "IT Security",
+   "Cybersecurity",
+   "Informationssicherheit"
+  ]
+ },
+ "Datenschutz": {
+  "kategorie": "methode",
+  "synonyme": [
+   "DSGVO",
+   "GDPR"
+  ]
+ }
+}
