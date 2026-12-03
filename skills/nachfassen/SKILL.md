@@ -28,6 +28,9 @@ Fristen und Regeln stehen in `docs/dach_bewerbungsprozess.md` Abschnitt 4. Das W
   - `python3 tools/track.py note "<firma>" "<stelle-teil>" "abgehakt nach N Tagen still (JJJJ-MM-TT)"`
 - Danach in einer Zeile sagen, wie viele abgehakt wurden.
 
+## Kennzahlen
+Nach dem Abhaken einmal `python3 tools/kennzahlen.py --tage 90`. Die zwei auffälligsten Zahlen in einer Zeile nennen (z. B. Antwortquote, Gesprächsquote mit und ohne Referral), nur aus Gruppen mit Quote, nie aus „zu wenig Daten“. Als Zusammenhang formulieren, nicht als Ursache.
+
 ## 4. Ergebnis festhalten
 - Absage, Zusage, Einladung → Status mit `track.py set` ohne Notiz-Argument, dann Details mit `note`.
 - Feedback wörtlich, so wie die Person es erzählt: `note ... "Feedback: …"`. Nichts deuten oder ergänzen.

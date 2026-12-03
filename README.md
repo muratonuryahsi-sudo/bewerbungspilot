@@ -159,6 +159,7 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | `tools/review.py` | Zweiter, unabhängiger Leser fürs Anschreiben (Gemini, Claude-Subagent oder Checkliste) |
 | `tools/rank.py` | Suchergebnisse prüfen, punkten, merken (nichts doppelt vorschlagen) |
 | `tools/nachfassen.py` | Wo nachfragen, was abhaken (DACH-Fristen) |
+| `tools/kennzahlen.py` | Trichter, Antwortzeit, Vergleiche und Rank-Kalibrierung (auch in `uebersicht.html`) |
 | `tools/upskill.py`, `vorlagen/begriffe.json` | Welche Fähigkeiten in den Anzeigen immer wieder fehlen |
 | `tools/stage.py`, `tools/gesendet.py` | Uploads bereitstellen, nach dem Senden archivieren |
 | `docs/` | Regeln zum Anschreiben, DACH-Bewerbungsprozess |

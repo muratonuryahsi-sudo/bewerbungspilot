@@ -49,7 +49,7 @@ Danach einmal `python3 tools/nachfassen.py`. Nur wenn etwas fällig ist, eine Ze
    - Ohne Browser: Liste aller Felder mit fertigen Antworten zum Kopieren und die Dateiliste ausgeben. Die Person füllt selbst aus.
    - Login, Konto, Einwilligungen, CAPTCHA macht immer die Person.
    - Vor dem Absenden kurze Zusammenfassung zeigen und auf "senden" warten.
-7. **Nach dem Absenden.** `python3 tools/gesendet.py <Anschreiben.pdf>`, `python3 tools/stage.py clean`, dann `python3 tools/track.py add "<Firma>" "<Stelle>" <Art> "in Prüfung" "<Notiz>" "<ordner>"`. Auch wenn die Person selbst abgeschickt hat. Neue Portal-Erkenntnisse kurz in `portale.md` ergänzen.
+7. **Nach dem Absenden.** `python3 tools/gesendet.py <Anschreiben.pdf>`, `python3 tools/stage.py clean`, dann `python3 tools/track.py add "<Firma>" "<Stelle>" <Art> "in Prüfung" "<Notiz>" "<ordner>"`, bei Empfehlung oder Referral-Link zusätzlich `track.py feld "<Firma>" "<Stelle>" referral ja`, bei bekannter Firmengröße `feld ... groesse`. Auch wenn die Person selbst abgeschickt hat. Neue Portal-Erkenntnisse kurz in `portale.md` ergänzen.
 
 ## Stil
 Kurz und direkt, in der Sprache aus dem Profil. Statusmeldungen in einer Zeile.

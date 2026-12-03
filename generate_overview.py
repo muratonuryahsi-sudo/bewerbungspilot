@@ -107,6 +107,56 @@ active.sort(key=lambda d: ORDER.index(d["status"]))
 closed = [d for d in data if d not in active]
 
 stat_html = "".join(f'<div class="stat"><div class="num">{n}</div><div class="lbl">{l}</div></div>' for l, n in stats)
+def kennzahlen_html():
+    """Abschnitt Kennzahlen aus tools/kennzahlen.py. Fehlt das Werkzeug oder wirft es, leer lassen."""
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
+        import kennzahlen as kz
+        heute = datetime.date.today()
+        a = kz.auswerten(data, ROOT, heute)
+        a90 = kz.auswerten(data, ROOT, heute, 90)
+    except Exception as ex:  # Seite soll trotzdem entstehen
+        print(f"Warnung: Kennzahlen nicht erzeugt ({ex})", file=sys.stderr)
+        return ""
+    esc = html.escape
+    p = lambda q: "–" if q is None else f"{round(q * 100)} %"
+
+    def balken(t):
+        n = t["gesendet"] or 1
+        zeilen = [("gesendet", t["gesendet"]), ("mit Antwort", t["antwort"]), ("Gespräch", t["gespraech"]),
+                  ("Zusage", t["zusage"])]
+        return "".join(f'<div class="bar"><span class="bl">{l}</span><span class="bt"><span class="bf" '
+                       f'style="width:{100 * v / n:.0f}%"></span></span><span class="bv">{v}</span></div>'
+                       for l, v in zeilen)
+
+    def tabelle(titel, g):
+        if not g:
+            return ""
+        z = "".join(f'<tr class="{"klein" if x["hinweis"] else ""}"><td>{esc(str(x["wert"]))}</td>'
+                    f'<td>{x["gesendet"]}</td><td>{x["basis"]}</td><td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td>'
+                    f'<td>{esc(x["hinweis"] or "")}</td></tr>' for x in g)
+        return (f'<div class="kt"><h3>{esc(titel)}</h3><table><tr><th></th><th>gesendet</th><th>Basis</th><th>Antwort</th>'
+                f'<th>Gespräch</th><th></th></tr>{z}</table></div>')
+
+    def zeit(w, name):
+        return f"<p>Bis {name}: Median {w['median']:g} Tage ({w['min']}–{w['max']}, n={w['n']})</p>" if w["n"] else ""
+
+    t, t90 = a["trichter"], a90["trichter"]
+    band = a["gruppen"]["band"]
+    kal = (tabelle("Rank-Band (Kalibrierung)", band) if any(x["wert"] != "unbekannt" for x in band)
+           else '<div class="kt"><h3>Rank-Band (Kalibrierung)</h3><p>Noch keine Rank-Daten zu beworbenen Stellen.</p></div>')
+    return (f'<details class="kz" open><summary><h2>Kennzahlen</h2></summary><div class="card kc">'
+            f'<div class="kg"><div><h3>Alle ({t["gesendet"]})</h3>{balken(t)}</div>'
+            f'<div><h3>Letzte 90 Tage ({t90["gesendet"]})</h3>{balken(t90)}</div>'
+            f'<div><h3>Antwortzeit</h3>{zeit(a["antwortzeit"]["absage"], "Absage")}'
+            f'{zeit(a["antwortzeit"]["gespraech"], "Gespräch")}'
+            f'<p class="hint">Quoten nur aus Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). Gruppen mit Basis unter {kz.MINDEST} ohne Quote. Zusammenhang, keine Ursache.</p></div></div>'
+            f'<div class="kg">{tabelle("Referral", a["gruppen"]["referral"])}{tabelle("Art", a["gruppen"]["art"])}'
+            f'{tabelle("Anschreiben", a["gruppen"]["anschreiben"])}{tabelle("Review", a["gruppen"]["review"])}'
+            f'{tabelle("Größe", a["gruppen"]["groesse"])}{tabelle("Monat", a["gruppen"]["monat"][:6])}{kal}</div>'
+            f'</div></details>')
+
+
 head = "<tr><th>Datum</th><th>Firma / Stelle</th><th>Art</th><th>Status</th><th>Update</th><th>Notiz</th></tr>"
 now = datetime.datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d.%m.%Y, %H:%M")
 
@@ -148,10 +198,21 @@ details.more summary::before {{ content:"▸ "; }} details.more[open] summary::b
 .pane h3 {{ font-size:14px; margin:0 0 8px; }} .pane h4 {{ font-size:13px; margin:12px 0 4px; }}
 .pane p {{ margin:4px 0; }} .pane ul {{ margin:4px 0; padding-left:18px; }}
 .letter {{ white-space:pre-wrap; line-height:1.5; }}
+details.kz summary {{ list-style:none; cursor:pointer; }} details.kz summary::-webkit-details-marker {{ display:none; }}
+details.kz summary h2 {{ display:inline-block; }}
+.kc {{ padding:18px 20px; }} .kc h3 {{ font-size:14px; margin:0 0 8px; }} .kc p {{ margin:4px 0; font-size:13px; }}
+.kg {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-bottom:20px; }}
+.bar {{ display:grid; grid-template-columns:90px 1fr 36px; align-items:center; gap:8px; font-size:13px; margin:4px 0; }}
+.bl {{ color:var(--muted); }} .bv {{ text-align:right; font-variant-numeric:tabular-nums; }}
+.bt {{ background:var(--plan-bg); border-radius:6px; height:10px; overflow:hidden; }}
+.bf {{ display:block; height:100%; background:var(--open); }}
+.kt table {{ font-size:13px; }} .kt th, .kt td {{ padding:4px 8px; }} .kt tr.klein td {{ color:var(--muted); }}
+.hint {{ color:var(--muted); }}
 @media (max-width:760px) {{ .panes {{ grid-template-columns:1fr; min-width:0; }} }}
 </style></head><body><div class="wrap">
 <h1>Bewerbungen</h1><p class="sub">{html.escape(NAME)} · Stand {now}</p>
 <div class="stats">{stat_html}</div>
+{kennzahlen_html()}
 <h2>Aktiv</h2><div class="card"><table>{head}{rows(active)}</table></div>
 <h2>Abgeschlossen</h2><div class="card"><table>{head}{rows(closed)}</table></div>
 </div></body></html>"""
