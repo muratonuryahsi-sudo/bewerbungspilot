@@ -59,6 +59,11 @@ class Track(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertEqual(self.lesen()[0]["status"], "in Prüfung")
 
+    def test_feld_referral(self):
+        self.assertEqual(self.track("feld", "Firma", "A", "referral", "ja").returncode, 0)
+        self.assertEqual(self.lesen()[0]["referral"], "ja")
+        self.assertNotEqual(self.track("feld", "Firma", "A", "referral", "vielleicht").returncode, 0)
+
     def test_feld_groesse(self):
         self.assertEqual(self.track("feld", "Firma", "A", "groesse", "kmu").returncode, 0)
         self.assertEqual(self.lesen()[0]["groesse"], "kmu")

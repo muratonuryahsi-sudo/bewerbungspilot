@@ -4,7 +4,7 @@
   track.py add "<firma>" "<stelle>" <art> <status> ["notiz"] ["ordner"]  # neuen Eintrag; ordner = bewerbungen/<ordner> für Detailansicht
   track.py rm "<firma>" "<stelle-teil>"
   track.py note "<firma>" "<stelle-teil>" "<text>"             # Text an Notiz anhängen (update bleibt)
-  track.py feld "<firma>" "<stelle-teil>" <groesse|termin|ordner> "<wert>"  # Zusatzfeld setzen, leerer Wert entfernt
+  track.py feld "<firma>" "<stelle-teil>" <groesse|termin|ordner|referral> "<wert>"  # Zusatzfeld setzen, leerer Wert entfernt
 """
 import json, sys, subprocess, datetime, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -21,7 +21,8 @@ def _datum(w):
         return False
 
 
-FELDER = {"groesse": lambda w: w in ("startup", "kmu", "konzern"), "termin": _datum, "ordner": lambda w: True}
+FELDER = {"groesse": lambda w: w in ("startup", "kmu", "konzern"), "termin": _datum, "ordner": lambda w: True,
+          "referral": lambda w: w in ("ja", "nein")}
 cmd, firma, stelle, *rest = sys.argv[1:]
 hit = lambda e: e["firma"] == firma and stelle.lower() in e["stelle"].lower()
 if cmd == "add":
