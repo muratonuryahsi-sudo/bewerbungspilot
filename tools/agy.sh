@@ -4,6 +4,7 @@
 #   agy.sh anschreiben <stellenanzeige.md> <out.json> [de|en]  -> anschreiben_spec.json-Entwurf für tools/anschreiben.py (Regeln aus docs/anschreiben_regeln.md)
 #   agy.sh recherche "<auftrag>" <out.md>      -> Jobsuche, Tabelle mit geprüften Links
 #   agy.sh anzeige <url|titel+firma> <out.md>   -> Stellenanzeige als Markdown (Aufgaben/Profil/Angebot)
+#   agy.sh review <paket.md> <out.json>         -> unabhängiger Review des Anschreibens (Paket von tools/review.py)
 #   agy.sh frei "<prompt>" <out.md>            -> beliebiger Auftrag
 J="$(cd "$(dirname "$0")/.." && pwd)"; D="$(python3 "$J/tools/einstellungen.py")" || exit 1  # J = Repo, D = Datenordner
 PROFIL="$(cat "$D/profil.md")"; JSON="$(cat "$D/bewerbungen.json" 2>/dev/null || echo "[]")"
@@ -32,6 +33,9 @@ $PROFIL
 === BEWERBUNGEN ===
 $JSON"; OUT="$2";;
 anzeige) P="Rufe die Stellenanzeige $1 ab (bei Nicht-Erreichbarkeit per Websuche nach Titel+Firma die Originalanzeige suchen). Gib sie als Markdown aus, NUR mit diesen Abschnitten (Inhalte möglichst wörtlich aus der Anzeige, als Stichpunkte): ## Eckdaten (Firma, Ort/Arbeitsmodell, Art, Dauer/Stunden, Start, Kennziffer) ## Aufgaben ## Profil (gefordert / wünschenswert) ## Angebot ## Unterlagen & Kontakt. Wenn die Anzeige nicht gefunden wird, schreibe nur: NICHT GEFUNDEN."; OUT="$2";;
+review) P="$(cat "$1")
+
+Antworte NUR mit dem JSON-Objekt aus dem Auftrag, ohne Markdown-Codeblock und ohne Text davor oder danach."; OUT="$2";;
 frei) P="$1"; OUT="$2";;
 *) echo "Modus?"; exit 1;;
 esac
