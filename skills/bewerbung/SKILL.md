@@ -22,11 +22,11 @@ Danach einmal `python3 tools/nachfassen.py`. Nur wenn etwas fällig ist, eine Ze
 
 ## Jobsuche
 1. Kriterien aus `profil.md` (Suchkriterien, Verfügbarkeit).
-2. Suchen: `agy: true` → `tools/agy.sh recherche "<Auftrag>" recherche/<datum>_<art>.md`. Sonst selbst mit Websuche, 4–5 Anfragen parallel (Art + Fachrichtung + Ort, Umkreis, große Arbeitgeber der Region, StepStone/Indeed/LinkedIn/Hochschul-Jobportal).
-3. Jede Stelle auf der Originalseite prüfen (noch offen, Ort, Studiengang, Dauer). Nur offene Stellen mit funktionierendem Link.
-4. Bereits in `bewerbungen.json` stehende Stellen weglassen.
-5. Top 5–10 nach Passung sortieren und in `recherche/<datum>_<art>.md` speichern (Firma, Stelle, Ort, Passung 1–5, Grund, Link). Im Chat nur eine kurze Liste.
-6. Die Person wählt aus → pro Stelle "Neue Stelle".
+2. Suchen: `agy: true` → `tools/agy.sh recherche "<Auftrag>" recherche/<datum>_<art>.md` (enthält am Ende einen JSON-Block mit Kandidaten). Sonst selbst mit Websuche, 4–5 Anfragen parallel (Art + Fachrichtung + Ort, Umkreis, große Arbeitgeber der Region, StepStone/Indeed/LinkedIn/Hochschul-Jobportal).
+3. Kandidaten als JSON `[{firma, titel, url, ort, art, deadline}]` in den Scratchpad schreiben, dann `python3 tools/rank.py neu <datei>`. Das Gedächtnis (`recherche/stellen.json`) wirft Bekanntes, Übersprungenes und schon Beworbenes raus.
+4. Nur die neuen Keys bewerten. Jede Anzeige wirklich lesen (agy `anzeige` oder Web-Fetch), nach `docs/passung_regeln.md` bewerten, alle in eine `bewertung.json`, dann `python3 tools/rank.py bewerten <datei>`. Nicht lesbare Anzeigen auslassen und nennen.
+5. `python3 tools/rank.py liste` schreibt `recherche/<heute>_ranking.md`. Im Chat nur Top 5–10 kurz (Punkte, Firma, Stelle, eine Lücke), K.-o. in einer Zeile.
+6. Die Person wählt aus → pro Stelle "Neue Stelle". Lehnt sie eine ab → `python3 tools/rank.py status <key> uebersprungen`.
 
 ## Neue Stelle
 1. **Eckdaten holen.** `agy: true` → `tools/agy.sh eckdaten <url> <out>`. Sonst Web-Fetch, bei leerer Seite (JavaScript-Portale) im Browser. Nur Studiengang, Ort, Dauer/Stunden/Start, Unterlagen, Status.

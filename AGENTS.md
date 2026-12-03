@@ -28,12 +28,14 @@ Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (b
 - `bewerbungen/<dir>/interview/` – kontext.md (erzeugt) und vorbereitung_<stufe>.md je Gesprächsrunde.
 - `docs/dach_bewerbungsprozess.md` – Ablauf, Gespräch, Nachfassen, ATS und aktuelle Zahlen (Mindestlohn, Werkstudent-Regeln, Gehälter) für DACH.
 - `cv_daten.json` – deine Fakten mit Tags und Varianten für `tools/cv.py` (nur lokal).
-- `recherche/` – Ergebnisse der Jobsuche.
+- `recherche/` – Ergebnisse der Jobsuche, `stellen.json` = Gedächtnis aller gesehenen Stellen (nur über `tools/rank.py`).
+- `docs/passung_regeln.md` – K.-o.-Kriterien und Punkteregeln für die Jobsuche.
 - `portale.md` – Ablauf und Eigenheiten je Bewerbungsportal. Vor jedem Formular lesen, Neues ergänzen.
 - Alle persönlichen Dateien stehen in `.gitignore` und werden nie committet. Mit Datenordner außerhalb des Repos liegen sie gar nicht erst im Repo.
 
 ## Werkzeuge
 - `tools/track.py add|set|rm|note|feld ...` – Tracker ändern und Übersicht neu erzeugen. Bei `add` den Ordner als 6. Argument mitgeben. `set` mit Notiz ersetzt sie, `note` hängt an. `feld` setzt `groesse` (startup|kmu|konzern), `termin` (Gesprächsdatum) oder `ordner`.
+- `tools/rank.py neu|bewerten|liste|status` – Suchergebnisse ins Gedächtnis `recherche/stellen.json` aufnehmen, nach `docs/passung_regeln.md` bewerten (K.-o. zuerst, Punkte 0–100), Rangliste nach `recherche/<datum>_ranking.md`.
 - `tools/nachfassen.py` – listet fällige Nachfragen und Abhak-Kandidaten nach DACH-Fristen, schreibt nichts.
 - `tools/anschreiben.py <anschreiben_spec.json> [--force]` – Anschreiben prüfen (`tools/anschreiben_lint.py`: Floskeln, Gedankenstrich, Doppelpunkt, Platzhalter, Wortzahl, Firma, Zahlen), escapen, bauen (tectonic, 1 Seite, keine Links/aktiven Inhalte), PDF in den Unterlagen-Ordner legen. Fehler brechen ab, Warnungen nur zeigen.
 - `tools/cv.py <cv_spec.json>` – CV pro Stelle aus `cv_daten.json` bauen (Varianten und Stichpunkt-Auswahl nach Fokus-Tags und Begriffen aus der Anzeige, optional neu formulierte Texte aus den echten Fakten, Schutz gegen erfundene Begriffe und Zahlen, 1 Seite, DE/EN), nach `bewerbungen/<dir>/cv.pdf` und in `cv_ordner`.

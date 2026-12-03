@@ -20,5 +20,16 @@
  "cv_ordner": "~/Bewerbungsunterlagen/CV_pro_Stelle",
  "cv_en": "CV.pdf",
  "github": "",
- "linkedin": ""
+ "linkedin": "",
+ "rank": {
+  "richtung": {
+   "ki": 70,
+   "automatisierung": 70,
+   "data": 70,
+   "beratung": 70,
+   "software": 70,
+   "qa": 70,
+   "sonstiges": 40
+  }
+ }
 }

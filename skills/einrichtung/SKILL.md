@@ -50,6 +50,7 @@ Abschnitt für Abschnitt durch `profil.md` gehen und jede TODO-Stelle klären. W
 6. Motivation und Interessen.
 7. Standardantwort "Qualifikationen" (ca. 700 Zeichen) entwerfen und bestätigen lassen.
 8. Suchkriterien (Art, Ort, Bereiche, Ausschlüsse) und Sprache im Chat.
+   Danach die Bereiche ki, automatisierung, data, beratung, software, qa, sonstiges nach Wichtigkeit ordnen lassen und als Werte 0–100 in `einstellungen.json` → `rank.richtung` eintragen (wichtigster 100, unwichtigster etwa 30). Dient der Punktzahl in `tools/rank.py`.
 
 ## Schritt 6 – Unterlagen-Ordner
 Fragen, wo die Bewerbungsunterlagen liegen sollen (Standard `~/Bewerbungsunterlagen`, iCloud/OneDrive geht auch). Ordner anlegen, falls nötig, plus Unterordner `Anschreiben_gesendet/`. Inhalt auflisten und gemeinsam festlegen:

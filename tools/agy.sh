@@ -26,7 +26,7 @@ $PROFIL
 $(cat "$1")"; OUT="$2";;
 recherche) P="$1
 Prüfe jede Stelle durch Abruf der Originalseite (noch offen? Ort, Studiengang laut Profil ok, Dauer). Nur offene Stellen mit funktionierendem Link behalten. Bereits in bewerbungen.json stehende Firma+Stelle weglassen.
-Ausgabe NUR als Markdown-Tabelle: | Firma | Stelle | Ort/Hybrid | Passung 1-5 | Grund (1 Satz) | Link |, sortiert nach Passung, max 10 Zeilen, danach eine Zeile 'Verworfen: ...'.
+Ausgabe NUR als Markdown-Tabelle: | Firma | Stelle | Ort/Hybrid | Passung 1-5 | Grund (1 Satz) | Link |, sortiert nach Passung, max 10 Zeilen, danach eine Zeile 'Verworfen: ...'. Danach einen JSON-Codeblock mit allen Zeilen der Tabelle als Liste von Objekten mit den Schlüsseln firma, titel, url, ort, art (Werkstudent|Pflichtpraktikum|Abschlussarbeit), deadline (JJJJ-MM-TT oder weglassen).
 === PROFIL ===
 $PROFIL
 === BEWERBUNGEN ===

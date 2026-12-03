@@ -155,6 +155,7 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | `tools/cv.py` | Lebenslauf pro Stelle aus `cv_daten.json` |
 | `tools/interview.py` | Kontext für die Gesprächsvorbereitung bündeln |
 | `tools/track.py` | Tracker ändern (auch Notiz anhängen, Termin, Größe), Übersicht neu erzeugen |
+| `tools/rank.py` | Suchergebnisse prüfen, punkten, merken (nichts doppelt vorschlagen) |
 | `tools/nachfassen.py` | Wo nachfragen, was abhaken (DACH-Fristen) |
 | `tools/stage.py`, `tools/gesendet.py` | Uploads bereitstellen, nach dem Senden archivieren |
 | `docs/` | Regeln zum Anschreiben, DACH-Bewerbungsprozess |
