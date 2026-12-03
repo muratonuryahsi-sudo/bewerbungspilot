@@ -150,12 +150,13 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | Datei / Ordner | Zweck |
 |---|---|
 | `AGENTS.md` | Regeln für jeden Agenten (`CLAUDE.md` und `GEMINI.md` verweisen darauf) |
-| `skills/einrichtung`, `skills/bewerbung` | Die beiden Abläufe, verlinkt nach `.claude/skills` und `.agents/skills` |
+| `skills/einrichtung`, `skills/bewerbung`, `skills/interview` | Die Abläufe, verlinkt nach `.claude/skills` und `.agents/skills` |
 | `tools/anschreiben.py` + `anschreiben_lint.py` | Anschreiben prüfen und als PDF bauen |
 | `tools/cv.py` | Lebenslauf pro Stelle aus `cv_daten.json` |
+| `tools/interview.py` | Kontext für die Gesprächsvorbereitung bündeln |
 | `tools/track.py` | Tracker ändern, Übersicht neu erzeugen |
 | `tools/stage.py`, `tools/gesendet.py` | Uploads bereitstellen, nach dem Senden archivieren |
-| `docs/` | Regeln und Recherche zum Anschreiben |
+| `docs/` | Regeln zum Anschreiben, DACH-Bewerbungsprozess |
 | `vorlagen/` | Vorlagen für Profil, Einstellungen, Anschreiben und CV |
 | `portale.md` | Erfahrungen mit Portalen (Workday, SuccessFactors, StepStone, Taleo …) |
 | `profil.md`, `cv_daten.json`, `einstellungen.json`, `bewerbungen*` | Deine Daten, nur lokal (`.gitignore`) |

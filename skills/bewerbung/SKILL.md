@@ -11,6 +11,7 @@ Fähigkeiten aus `einstellungen.json` beachten: `browser`, `gmail`, `agy`. Ist e
 ## Start: welcher Modus?
 - Link oder Stellentext → "Neue Stelle".
 - "Status", "update", "durum" o. ä. → nur Mail-Abgleich.
+- Einladung zum Gespräch → Tracker auf Gespräch setzen, dann Skill `interview` (`skills/interview/SKILL.md`).
 - Sonst (kein Link, z. B. "Jobs suchen") → "Jobsuche". Als erste Frage: Werkstudent, Praktikum oder beides? Optional Schwerpunkt.
 
 ## Mail-Abgleich (höchstens einmal pro Sitzung)

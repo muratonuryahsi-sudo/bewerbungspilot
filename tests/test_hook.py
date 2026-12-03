@@ -32,6 +32,9 @@ class PreCommit(unittest.TestCase):
     def test_normale_datei_geht(self):
         self.assertEqual(self.hook("README.md", "Hallo Welt").returncode, 0)
 
+    def test_star_wird_gestoppt(self):
+        self.assertEqual(self.hook("star.md", "x").returncode, 1)
+
     def test_persoenliche_datei_wird_gestoppt(self):
         r = self.hook("profil.md", "x")
         self.assertEqual(r.returncode, 1)

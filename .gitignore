@@ -12,6 +12,7 @@ unterlagen
 .DS_Store
 __pycache__/
 cv_daten.json
+star.md
 # Zeiger auf einen Datenordner außerhalb des Repos und lokale Agent-Notizen
 .daten
 CLAUDE.local.md

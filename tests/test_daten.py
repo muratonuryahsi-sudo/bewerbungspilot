@@ -40,7 +40,7 @@ class Datenordner(unittest.TestCase):
 
     def test_gitignore_deckt_lokale_dateien_ab(self):
         g = (ROOT / ".gitignore").read_text(encoding="utf-8").split()
-        for f in (".daten", "CLAUDE.local.md", "profil.md", "einstellungen.json", "cv_daten.json", "bewerbungen/"):
+        for f in (".daten", "CLAUDE.local.md", "profil.md", "einstellungen.json", "cv_daten.json", "bewerbungen/", "star.md"):
             self.assertIn(f, g)
 
 

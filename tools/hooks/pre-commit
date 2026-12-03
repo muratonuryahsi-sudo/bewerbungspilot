@@ -9,7 +9,7 @@ sys.path.insert(0, str(repo / "tools"))
 from einstellungen import DATEN
 
 PRIVAT = re.compile(r"^(profil\.md|einstellungen\.json|cv_daten\.json|bewerbungen\.(json|md)|uebersicht\.html|"
-                    r"bewerbungen/|recherche/|unterlagen|\.upload/|\.daten$|CLAUDE\.local\.md$|portale\.lokal\.md$)")
+                    r"bewerbungen/|recherche/|unterlagen|\.upload/|\.daten$|CLAUDE\.local\.md$|portale\.lokal\.md$|star\.md$)")
 dateien = subprocess.check_output(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"], text=True).split()
 fehler = [f"{f} ist eine persönliche Datei" for f in dateien if PRIVAT.match(f)]
 
