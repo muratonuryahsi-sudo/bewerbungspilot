@@ -120,51 +120,79 @@ def kennzahlen_html():
         return ""
     esc = html.escape
     p = lambda q: "–" if q is None else f"{round(q * 100)} %"
-
-    def balken(t):
-        n = t["gesendet"] or 1
-        zeilen = [("gesendet", t["gesendet"]), ("mit Antwort", t["antwort"]), ("Gespräch", t["gespraech"]),
-                  ("Zusage", t["zusage"])]
-        return "".join(f'<div class="bar"><span class="bl">{l}</span><span class="bt"><span class="bf" '
-                       f'style="width:{100 * v / n:.0f}%"></span></span><span class="bv">{v}</span></div>'
-                       for l, v in zeilen)
-
-    def vergleich(gruppen):
-        z = []
-        for titel, g in gruppen:
-            if not g:
-                continue
-            z.append(f'<tr class="gk"><th colspan="5" scope="rowgroup">{esc(titel)}</th></tr>')
-            for x in g:
-                k = ' class="klein" title="zu wenig Daten"' if x["hinweis"] else ""
-                z.append(f'<tr{k}><td class="w">{esc(str(x["wert"]))}</td><td>{x["gesendet"]}</td><td>{x["basis"]}</td>'
-                         f'<td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td></tr>')
-        k = lambda lang, kurz: f'<span class="lang">{lang}</span><span class="kurz">{kurz}</span>'
-        return ('<div class="kv"><table><thead><tr><th class="w">Gruppe</th>'
-                f'<th>{k("Gesendet", "Ges.")}</th>'
-                '<th title="Bewerbungen mit Antwort oder älter als 21 Tage">Basis</th>'
-                f'<th>{k("Antwort", "Antw.")}</th><th>{k("Gespräch", "Gespr.")}</th></tr></thead><tbody>{"".join(z)}</tbody></table></div>')
-
-    def zeit(w, name):
-        return f"<p>Bis {name}: Median {w['median']:g} Tage ({w['min']}–{w['max']}, n={w['n']})</p>" if w["n"] else ""
-
     t, t90 = a["trichter"], a90["trichter"]
+    az = a["antwortzeit"]["absage"]
+
+    def karte(label, wert, unter):
+        return (f'<div class="kk"><div class="kl">{label}</div><div class="kw">{wert}</div>'
+                f'<div class="ku">{unter}</div></div>')
+
+    karten = "".join([
+        karte("Antwort bekommen", p(t["quote_antwort"]), f'{t["antwort"]} von {t["basis"]} · 90 Tage {p(t90["quote_antwort"])}'),
+        karte("Gespräch erreicht", p(t["quote_gespraech"]), f'{t["gespraech"]} von {t["basis"]} · 90 Tage {p(t90["quote_gespraech"])}'),
+        karte("Zusagen", t["zusage"], f'aus {t["gespraech"]} Gesprächen'),
+        karte("Absage kommt nach", f'{az["median"]:g} Tagen' if az["n"] else "–", "Median" if az["n"] else "noch keine Absagen"),
+    ])
+
+    saetze, wenig = kz.erkenntnisse(a)
+    punkte = "".join(f'<li><span class="ki">→</span>{esc(s)}</li>' for s in saetze)
+    if wenig:
+        punkte += f'<li class="leise"><span class="ki">·</span>Noch zu wenig Daten für {esc(", ".join(wenig))}.</li>'
+    if not punkte:
+        punkte = '<li class="leise"><span class="ki">·</span>Noch keine Auffälligkeiten, dafür braucht es mehr Antworten.</li>'
+
+    schritte = [("gesendet", t["gesendet"], None), ("Antwort", t["antwort"], kz._quote(t["antwort"], t["basis"])),
+                ("Gespräch", t["gespraech"], kz._quote(t["gespraech"], t["antwort"])),
+                ("Zusage", t["zusage"], t["quote_zusage"])]
+    trichter = "".join(
+        (f'<div class="tp">{p(q)}</div>' if q is not None or i else "")
+        + f'<div class="ts"><b>{n}</b><span>{l}</span></div>' for i, (l, n, q) in enumerate(schritte))
+
     gr = a["gruppen"]
-    gruppen = [("Referral", gr["referral"]), ("Art", gr["art"]), ("Anschreiben", gr["anschreiben"]),
-               ("Review", gr["review"]), ("Größe", gr["groesse"]), ("Monat (letzte 6)", gr["monat"][:6])]
-    if any(x["wert"] != "unbekannt" for x in gr["band"]):
-        gruppen.append(("Rank-Band (Kalibrierung)", gr["band"]))
-    kal = "" if any(x["wert"] != "unbekannt" for x in gr["band"]) else \
-        '<p class="hint">Rank-Band (Kalibrierung): noch keine Rank-Daten zu beworbenen Stellen.</p>'
-    return (f'<details class="kz" open><summary><h2>Kennzahlen</h2></summary><div class="card kc">'
-            f'<div class="kg"><div><h3>Alle ({t["gesendet"]})</h3>{balken(t)}</div>'
-            f'<div><h3>Letzte 90 Tage ({t90["gesendet"]})</h3>{balken(t90)}</div>'
-            f'<div><h3>Antwortzeit</h3>{zeit(a["antwortzeit"]["absage"], "Absage")}'
-            f'{zeit(a["antwortzeit"]["gespraech"], "Gespräch")}</div></div>'
-            f'<h3>Vergleich</h3>{vergleich(gruppen)}'
-            f'<p class="hint">Quoten nur aus Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). '
-            f'Graue Zeilen haben eine Basis unter {kz.MINDEST} und deshalb keine Quote. Zusammenhang, keine Ursache.</p>'
-            f'{kal}</div></details>')
+    reihen = [("Nach Art", "art"), ("Nach Anschreiben", "anschreiben"), ("Nach Referral", "referral"),
+              ("Nach Review", "review"), ("Nach Firmengröße", "groesse"), ("Nach Rank-Band", "band")]
+    blocks = []
+    alle_q = [g["quote_gespraech"] for f in [r[1] for r in reihen] + ["monat"] for g in kz.vergleichbar(gr[f])]
+    hoechst = max(alle_q + [0.01])
+
+    def balken(titel, liste, feld):
+        z = "".join(f'<div class="vr"><span class="vl">{esc(kz.wert_name(feld, g["wert"]))}</span>'
+                    f'<span class="vt"><span class="vf" style="width:{max(2, 100 * g["quote_gespraech"] / hoechst):.0f}%"></span></span>'
+                    f'<span class="vn">{p(g["quote_gespraech"])}</span></div>' for g in liste)
+        return f'<div class="vb"><h4>{esc(titel)}</h4>{z}</div>'
+
+    for titel, f in reihen:
+        v = kz.vergleichbar(gr[f])
+        if len(v) >= 2:
+            blocks.append(balken(titel, v, f))
+    monate = kz.vergleichbar(gr["monat"])[:6]
+    if len(monate) >= 2:
+        blocks.append(balken("Nach Monat", monate, "monat"))
+    vergleich = ("".join(blocks) if blocks else
+                 '<p class="leise">Für einen Vergleich braucht es mindestens zwei Gruppen mit je 5 auswertbaren Bewerbungen.</p>')
+
+    z = []
+    for titel, f in [("Referral", "referral"), ("Art", "art"), ("Anschreiben", "anschreiben"), ("Review", "review"),
+                     ("Größe", "groesse"), ("Rank-Band", "band"), ("Monat", "monat")]:
+        if not gr[f]:
+            continue
+        z.append(f'<tr class="gk"><th colspan="5">{titel}</th></tr>')
+        for x in (gr[f][:6] if f == "monat" else gr[f]):
+            k = ' class="klein"' if x["hinweis"] else ""
+            z.append(f'<tr{k}><td class="w">{esc(kz.wert_name(f, x["wert"]))}</td><td>{x["gesendet"]}</td>'
+                     f'<td>{x["basis"]}</td><td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td></tr>')
+    tabelle = ('<div class="kv"><table><thead><tr><th class="w">Gruppe</th><th>Gesendet</th><th>Basis</th>'
+               f'<th>Antwort</th><th>Gespräch</th></tr></thead><tbody>{"".join(z)}</tbody></table></div>')
+
+    return (f'<section class="kz"><h2>Kennzahlen</h2><div class="card kc">'
+            f'<div class="kks">{karten}</div>'
+            f'<div class="kb"><h3>Was auffällt</h3><ul class="ke">{punkte}</ul></div>'
+            f'<div class="kb"><h3>Vom Absenden bis zur Zusage</h3><div class="tr">{trichter}</div></div>'
+            f'<div class="kb"><h3>Gesprächsquote im Vergleich</h3><div class="vg">{vergleich}</div></div>'
+            f'<details class="kd"><summary>Alle Zahlen</summary>{tabelle}'
+            f'<p class="leise">Quoten zählen nur Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). '
+            f'Gruppen mit weniger als {kz.MINDEST} davon bekommen keine Quote. Die Zahlen zeigen Zusammenhänge, keine Ursachen.</p>'
+            f'</details></div></section>')
 
 
 head = "<tr><th>Datum</th><th>Firma / Stelle</th><th>Art</th><th>Status</th><th>Update</th><th>Notiz</th></tr>"
@@ -209,32 +237,48 @@ details.more summary::before {{ content:"▸ "; }} details.more[open] summary::b
 .pane h3 {{ font-size:14px; margin:0 0 8px; }} .pane h4 {{ font-size:13px; margin:12px 0 4px; }}
 .pane p {{ margin:4px 0; }} .pane ul {{ margin:4px 0; padding-left:18px; }}
 .letter {{ white-space:pre-wrap; line-height:1.5; }}
-details.kz summary {{ list-style:none; cursor:pointer; }} details.kz summary::-webkit-details-marker {{ display:none; }}
-details.kz summary h2 {{ display:inline-block; }}
-.kc {{ padding:20px clamp(14px, 3vw, 24px); }} .kc h3 {{ font-size:14px; margin:0 0 10px; }}
-.kc p {{ margin:4px 0; font-size:13px; }}
-.kg {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:20px 32px; margin-bottom:28px; }}
-.kg > div {{ min-width:0; }}
-.bar {{ display:grid; grid-template-columns:minmax(70px, 90px) minmax(0, 1fr) 32px; align-items:center; gap:8px; font-size:13px; margin:5px 0; }}
-.bl {{ color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
-.bv {{ text-align:right; font-variant-numeric:tabular-nums; }}
-.bt {{ background:var(--plan-bg); border-radius:6px; height:10px; overflow:hidden; }}
-.bf {{ display:block; height:100%; background:var(--open); }}
+.kz h2 {{ margin-bottom:12px; }}
+.kc {{ padding:clamp(16px, 3vw, 28px); margin-bottom:36px; }}
+.kc h3 {{ font-size:15px; font-weight:600; margin:0 0 12px; }}
+.kks {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap:12px; }}
+.kk {{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:16px 18px; min-width:0; }}
+.kl {{ font-size:13px; color:var(--muted); }}
+.kw {{ font:600 30px/1.15 -apple-system, "SF Pro Display", sans-serif; letter-spacing:-.02em; margin:6px 0 4px; }}
+.ku {{ font-size:12px; color:var(--muted); }}
+.kb {{ border-top:1px solid var(--line); margin-top:24px; padding-top:20px; }}
+.ke {{ list-style:none; margin:0; padding:0; }}
+.ke li {{ display:flex; gap:10px; font-size:15px; line-height:1.5; padding:6px 0; }}
+.ke .ki {{ color:var(--open); font-weight:600; flex:none; }}
+.leise, .ke li.leise {{ color:var(--muted); font-size:13px; }}
+.tr {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
+.ts {{ flex:1 1 90px; text-align:center; background:var(--open-bg); color:var(--open); border-radius:12px; padding:12px 8px; }}
+.ts b {{ display:block; font-size:24px; font-weight:600; }} .ts span {{ font-size:12px; }}
+.tp {{ flex:none; font-size:12px; color:var(--muted); text-align:center; min-width:44px; }}
+.tp::before {{ content:"→"; display:block; font-size:16px; color:var(--line); color:#c7c7cc; }}
+.vg {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:20px 40px; }}
+.vb h4 {{ font-size:13px; font-weight:500; color:var(--muted); margin:0 0 8px; }}
+.vr {{ display:grid; grid-template-columns:minmax(0, 130px) minmax(0, 1fr) 44px; gap:10px; align-items:center; margin:7px 0; font-size:14px; }}
+.vl {{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+.vt {{ background:var(--plan-bg); border-radius:6px; height:12px; overflow:hidden; }}
+.vf {{ display:block; height:100%; background:var(--open); border-radius:6px; }}
+.vn {{ text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }}
+details.kd {{ border-top:1px solid var(--line); margin-top:24px; padding-top:16px; }}
+details.kd summary {{ cursor:pointer; color:var(--open); font-size:14px; }}
+details.kd[open] summary {{ margin-bottom:12px; }}
 .kv {{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin-bottom:12px; max-width:760px; }}
 .kv table {{ font-size:13px; }}
-.kv .kurz {{ display:none; }}
 .kv th, .kv td {{ padding:7px 12px; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; border-bottom:1px solid var(--line); }}
 .kv thead th {{ font-size:12px; }}
 .kv .w {{ text-align:left; width:40%; }}
-.kv tr.gk th {{ text-align:left; color:var(--fg); font-weight:600; background:var(--bg); padding-top:10px; }}
+.kv tr.gk th {{ text-align:left; color:var(--fg); font-weight:600; background:var(--bg); }}
 .kv tr.klein td {{ color:var(--muted); }}
 .kv tbody tr:last-child td {{ border-bottom:none; }}
-.hint {{ color:var(--muted); }}
 @media (max-width:520px) {{
-  .kv .lang {{ display:none; }} .kv .kurz {{ display:inline; }}
+  .wrap {{ padding:28px 14px 48px; }}
   .kv th, .kv td {{ padding:6px 6px; font-size:12px; }}
   .kv .w {{ width:auto; white-space:normal; overflow-wrap:anywhere; }}
-  .wrap {{ padding:28px 14px 48px; }}
+  .tp {{ min-width:32px; }}
+  .vr {{ grid-template-columns:minmax(0, 100px) minmax(0, 1fr) 40px; }}
 }}
 @media (max-width:760px) {{ .panes {{ grid-template-columns:1fr; min-width:0; }} }}
 </style></head><body><div class="wrap">

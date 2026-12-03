@@ -108,6 +108,25 @@ class Reif(unittest.TestCase):
         self.assertAlmostEqual(g["quote_antwort"], 0.5)
 
 
+class Erkenntnisse(unittest.TestCase):
+    def test_saetze(self):
+        liste = ([e("Gespräch", art="Werkstudent")] + [e("Absage", art="Werkstudent")] * 5
+                 + [e("Absage", art="Pflichtpraktikum")] * 5
+                 + [e("Absage", referral="ja")] * 2)
+        a = k.auswerten(liste, pathlib.Path(tempfile.gettempdir()) / "gibtsnicht", HEUTE)
+        s, wenig = k.erkenntnisse(a)
+        self.assertTrue(any("Werkstudent führt öfter zum Gespräch" in x and "Pflichtpraktikum" in x for x in s), s)
+        self.assertIn("Referral", wenig)
+        self.assertFalse(any(":" in x for x in s))
+
+    def test_monat_und_leer(self):
+        liste = [e("Absage", "2026-11-02")] * 5 + [e("in Prüfung", "2026-10-02")] * 5
+        a = k.auswerten(liste, pathlib.Path(tempfile.gettempdir()) / "gibtsnicht", HEUTE)
+        s, _ = k.erkenntnisse(a)
+        self.assertTrue(any("Im November 2026 kamen mehr Antworten" in x for x in s), s)
+        self.assertEqual(k.erkenntnisse(k.auswerten([], self_d := pathlib.Path("/gibtsnicht"), HEUTE)), ([], []))
+
+
 class Cli(unittest.TestCase):
     def setUp(self):
         self.d = pathlib.Path(tempfile.mkdtemp())
@@ -146,7 +165,8 @@ class Cli(unittest.TestCase):
         h = (self.d / "uebersicht.html").read_text(encoding="utf-8")
         self.assertIn("Kennzahlen", h)
         self.assertNotIn("<b>X</b>", h)
-        self.assertIn("Rank-Band (Kalibrierung)", h)
+        self.assertIn("Rank-Band", h)
+        self.assertIn("Was auffällt", h)
 
 
 if __name__ == "__main__":

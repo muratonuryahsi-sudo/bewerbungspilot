@@ -153,6 +153,68 @@ def _p(q):
     return "–" if q is None else f"{round(q * 100)} %"
 
 
+WERT_NAME = {
+    "referral": {"ja": "mit Referral", "nein": "ohne Referral"},
+    "anschreiben": {"ja": "mit Anschreiben", "nein": "ohne Anschreiben"},
+    "review": {"ja": "mit Review", "nein": "ohne Review"},
+    "groesse": {"startup": "Startups", "kmu": "KMU", "konzern": "Konzerne"},
+}
+VERGLEICH = ("art", "referral", "anschreiben", "review", "groesse", "band")
+
+
+MONATE = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+          "November", "Dezember")
+
+
+def monat_name(w):
+    m = re.fullmatch(r"(\d{4})-(\d{2})", str(w))
+    return f"{MONATE[int(m.group(2)) - 1]} {m.group(1)}" if m and 1 <= int(m.group(2)) <= 12 else str(w)
+
+
+def wert_name(feld, wert):
+    if feld == "monat":
+        return monat_name(wert)
+    if feld == "band":
+        return f"Band „{wert}“"
+    return WERT_NAME.get(feld, {}).get(wert, str(wert))
+
+
+def vergleichbar(gruppen):
+    """Gruppen mit Quote, ohne 'unbekannt'."""
+    return [g for g in gruppen if g["quote_gespraech"] is not None and g["wert"] != "unbekannt"]
+
+
+def erkenntnisse(a, maximal=3):
+    """Kurze Sätze aus Gruppen mit genug Daten. Nur Vergleich, keine Ursache. Liefert (saetze, zu_wenig)."""
+    saetze, zu_wenig = [], []
+    for f in VERGLEICH:
+        alle = [g for g in a["gruppen"][f] if g["wert"] != "unbekannt"]
+        v = vergleichbar(alle)
+        if alle and len(v) < 2:
+            if f != "art" and any(g["quote_gespraech"] is None for g in alle):
+                zu_wenig.append(GRUPPEN[f])
+            continue
+        if len(v) < 2:
+            continue
+        hoch = max(v, key=lambda g: (g["quote_gespraech"], g["quote_antwort"]))
+        tief = min(v, key=lambda g: (g["quote_gespraech"], g["quote_antwort"]))
+        if hoch is tief:
+            continue
+        if hoch["quote_gespraech"] != tief["quote_gespraech"]:
+            saetze.append(f"{wert_name(f, hoch['wert'])} führt öfter zum Gespräch ({_p(hoch['quote_gespraech'])}) "
+                          f"als {wert_name(f, tief['wert'])} ({_p(tief['quote_gespraech'])}).")
+        elif hoch["quote_antwort"] != tief["quote_antwort"]:
+            saetze.append(f"{wert_name(f, hoch['wert'])} bekommt öfter eine Antwort ({_p(hoch['quote_antwort'])}) "
+                          f"als {wert_name(f, tief['wert'])} ({_p(tief['quote_antwort'])}).")
+    monate = [g for g in a["gruppen"]["monat"] if g["quote_antwort"] is not None][:2]
+    if len(monate) == 2 and monate[0]["quote_antwort"] != monate[1]["quote_antwort"]:
+        neu, alt = monate
+        richtung = "mehr" if neu["quote_antwort"] > alt["quote_antwort"] else "weniger"
+        saetze.append(f"Im {monat_name(neu['wert'])} kamen {richtung} Antworten ({_p(neu['quote_antwort'])}) als im "
+                      f"{monat_name(alt['wert'])} ({_p(alt['quote_antwort'])}).")
+    return saetze[:maximal], zu_wenig
+
+
 def text(a):
     t = a["trichter"]
     z = ["Zeitraum: " + (f"letzte {a['zeitraum_tage']} Tage" if a["zeitraum_tage"] else "alle Einträge"), "",
@@ -160,6 +222,8 @@ def text(a):
          f"{t['gespraech']} Gespräch ({_p(t['quote_gespraech'])}), {t['zusage']} Zusage "
          f"({_p(t['quote_zusage'])} der Gespräche). Offen {t['offen']}, still {t['still']}.",
          f"Quoten nur aus {t['basis']} Bewerbungen mit Antwort oder älter als {a['reif_tage']} Tage."]
+    s, wenig = erkenntnisse(a)
+    z += [""] + [f"- {x}" for x in s] + ([f"- Noch zu wenig Daten für {', '.join(wenig)}."] if wenig else [])
     for k, name in (("absage", "Absage"), ("gespraech", "Gespräch")):
         w = a["antwortzeit"][k]
         if w["n"]:

@@ -53,6 +53,15 @@ CLI `kennzahlen.py [--tage 90] [--json]`: Text mit Trichter, Antwortzeit, Tabell
 ### `generate_overview.py`
 Abschnitt „Kennzahlen“ unter den Kacheln, vor „Aktiv“, zuklappbar (`<details open>`): Trichter als waagrechte Balken (Breite = Anteil an gesendet), Antwortzeit, je eine kleine Tabelle Referral, Art, Anschreiben/Review, letzte 6 Monate, Kalibrierung. Gruppen unter 5 in Grau mit „zu wenig Daten“. Importiert `tools/kennzahlen.py`; fehlt es oder wirft es, bleibt die Seite wie bisher (ohne Abschnitt) und gibt eine Warnung aus.
 
+### Darstellung (überarbeitet 03.12.2026)
+Von oben nach unten, damit zuerst der Stand und dann die Handlung sichtbar ist:
+- Vier Karten mit den Kernzahlen (Antwort bekommen, Gespräch erreicht, Zusagen, Absage kommt nach), darunter jeweils „X von Basis“ und der Wert der letzten 90 Tage.
+- „Was auffällt“, bis zu drei Sätze aus `kennzahlen.erkenntnisse()` (größter Unterschied der Gesprächs- oder Antwortquote je Gruppe, Monatsvergleich). Gruppen ohne genug Daten werden in einer leisen Zeile genannt.
+- Trichter als Schritte gesendet, Antwort, Gespräch, Zusage mit Übergangsquote dazwischen.
+- „Gesprächsquote im Vergleich“ als Balken je Feld mit mindestens zwei vergleichbaren Gruppen, Balken relativ zur höchsten Quote.
+- Alle Zahlen als Tabelle zugeklappt unter „Alle Zahlen“.
+Layout mit `auto-fit`/`minmax(min(100%, …))`, geprüft bei 360, 768, 1024 und 1440 px ohne Überlauf und Überlappung.
+
 ### `track.py`
 `FELDER["referral"]` mit Werten `ja|nein`.
 
