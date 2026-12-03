@@ -132,11 +132,12 @@ def kennzahlen_html():
     def tabelle(titel, g):
         if not g:
             return ""
-        z = "".join(f'<tr class="{"klein" if x["hinweis"] else ""}"><td>{esc(str(x["wert"]))}</td>'
-                    f'<td>{x["gesendet"]}</td><td>{x["basis"]}</td><td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td>'
-                    f'<td>{esc(x["hinweis"] or "")}</td></tr>' for x in g)
-        return (f'<div class="kt"><h3>{esc(titel)}</h3><table><tr><th></th><th>gesendet</th><th>Basis</th><th>Antwort</th>'
-                f'<th>Gespräch</th><th></th></tr>{z}</table></div>')
+        z = "".join(f'<tr class="{"klein" if x["hinweis"] else ""}" title="{esc(x["hinweis"] or "")}">'
+                    f'<td class="w">{esc(str(x["wert"]))}</td><td>{x["gesendet"]}</td><td>{x["basis"]}</td>'
+                    f'<td>{p(x["quote_antwort"])}</td><td>{p(x["quote_gespraech"])}</td></tr>' for x in g)
+        return (f'<div class="kt"><h3>{esc(titel)}</h3><table><tr><th></th><th title="gesendet">Ges.</th>'
+                f'<th title="Basis für Quoten">Basis</th><th title="Antwortquote">Antw.</th>'
+                f'<th title="Gesprächsquote">Gespr.</th></tr>{z}</table></div>')
 
     def zeit(w, name):
         return f"<p>Bis {name}: Median {w['median']:g} Tage ({w['min']}–{w['max']}, n={w['n']})</p>" if w["n"] else ""
@@ -150,7 +151,7 @@ def kennzahlen_html():
             f'<div><h3>Letzte 90 Tage ({t90["gesendet"]})</h3>{balken(t90)}</div>'
             f'<div><h3>Antwortzeit</h3>{zeit(a["antwortzeit"]["absage"], "Absage")}'
             f'{zeit(a["antwortzeit"]["gespraech"], "Gespräch")}'
-            f'<p class="hint">Quoten nur aus Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). Gruppen mit Basis unter {kz.MINDEST} ohne Quote. Zusammenhang, keine Ursache.</p></div></div>'
+            f'<p class="hint">Quoten nur aus Bewerbungen mit Antwort oder älter als {kz.REIF_TAGE} Tage (Basis). Graue Zeilen haben Basis unter {kz.MINDEST} und keine Quote (zu wenig Daten). Zusammenhang, keine Ursache.</p></div></div>'
             f'<div class="kg">{tabelle("Referral", a["gruppen"]["referral"])}{tabelle("Art", a["gruppen"]["art"])}'
             f'{tabelle("Anschreiben", a["gruppen"]["anschreiben"])}{tabelle("Review", a["gruppen"]["review"])}'
             f'{tabelle("Größe", a["gruppen"]["groesse"])}{tabelle("Monat", a["gruppen"]["monat"][:6])}{kal}</div>'
@@ -184,7 +185,7 @@ td {{ padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top
 tr:last-child td {{ border-bottom:none; }}
 .co {{ font-weight:600; }} .role {{ color:var(--fg); opacity:.8; font-size:14px; }}
 .date, .art {{ white-space:nowrap; color:var(--muted); font-variant-numeric:tabular-nums; font-size:14px; }}
-.note {{ color:var(--muted); font-size:13px; min-width:160px; }}
+.note {{ color:var(--muted); font-size:13px; min-width:160px; overflow-wrap:anywhere; }}
 .pill {{ display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:500; white-space:nowrap; }}
 .pill.ok {{ color:var(--ok); background:var(--ok-bg); }} .pill.no {{ color:var(--no); background:var(--no-bg); }}
 .pill.open {{ color:var(--open); background:var(--open-bg); }} .pill.plan {{ color:var(--fg); background:var(--plan-bg); }}
@@ -194,19 +195,25 @@ details.more summary {{ cursor:pointer; color:var(--open); font-size:13px; list-
 details.more summary::-webkit-details-marker {{ display:none; }}
 details.more summary::before {{ content:"▸ "; }} details.more[open] summary::before {{ content:"▾ "; }}
 .panes {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:12px; min-width:620px; }}
-.pane {{ background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13px; }}
+.pane {{ background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13px;
+  min-width:0; overflow-wrap:anywhere; }}
 .pane h3 {{ font-size:14px; margin:0 0 8px; }} .pane h4 {{ font-size:13px; margin:12px 0 4px; }}
 .pane p {{ margin:4px 0; }} .pane ul {{ margin:4px 0; padding-left:18px; }}
 .letter {{ white-space:pre-wrap; line-height:1.5; }}
 details.kz summary {{ list-style:none; cursor:pointer; }} details.kz summary::-webkit-details-marker {{ display:none; }}
 details.kz summary h2 {{ display:inline-block; }}
 .kc {{ padding:18px 20px; }} .kc h3 {{ font-size:14px; margin:0 0 8px; }} .kc p {{ margin:4px 0; font-size:13px; }}
-.kg {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-bottom:20px; }}
+.kg {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px 28px; margin-bottom:20px; }}
+.kg > div {{ min-width:0; }}
 .bar {{ display:grid; grid-template-columns:90px 1fr 36px; align-items:center; gap:8px; font-size:13px; margin:4px 0; }}
 .bl {{ color:var(--muted); }} .bv {{ text-align:right; font-variant-numeric:tabular-nums; }}
 .bt {{ background:var(--plan-bg); border-radius:6px; height:10px; overflow:hidden; }}
 .bf {{ display:block; height:100%; background:var(--open); }}
-.kt table {{ font-size:13px; }} .kt th, .kt td {{ padding:4px 8px; }} .kt tr.klein td {{ color:var(--muted); }}
+.kt {{ overflow-x:auto; }}
+.kt table {{ font-size:13px; width:100%; table-layout:fixed; }}
+.kt th, .kt td {{ padding:4px 6px; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }}
+.kt th:first-child, .kt td.w {{ text-align:left; width:38%; overflow:hidden; text-overflow:ellipsis; }}
+.kt tr.klein td {{ color:var(--muted); }}
 .hint {{ color:var(--muted); }}
 @media (max-width:760px) {{ .panes {{ grid-template-columns:1fr; min-width:0; }} }}
 </style></head><body><div class="wrap">
