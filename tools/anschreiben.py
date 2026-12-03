@@ -85,6 +85,10 @@ def bauen(s, E, root, force=False):
     n = next(l.split()[-1] for l in pages.splitlines() if l.startswith("Pages"))
     bad = [k.decode() for k in (b"/URI", b"/Annots", b"/OpenAction") if k in raw]
     assert n == "1" and not bad, f"Seiten={n} aktiv={bad}"
+    import ats
+    af, aw, _ = ats.pruefe(pdf, "anschreiben", {"email": E.get("email", ""), "telefon": E.get("telefon", "")})
+    fehler = fehler + [f"ATS: {x}" for x in af]
+    warn = warn + [f"ATS: {x}" for x in aw]
     shutil.copy(pdf, pathlib.Path(E["unterlagen_ordner"]) / s["pdf"])
     return pdf, fehler, warn
 
@@ -100,4 +104,6 @@ if __name__ == "__main__":
         print("FEHLER:", x)
     if pdf is None:
         sys.exit("Nicht gebaut. Text korrigieren (oder mit --force bauen).")
+    if any(x.startswith("ATS:") for x in fehler):
+        sys.exit("PDF gebaut, aber ATS-Fehler. Vor dem Upload beheben.")
     print(f"ok {spec['pdf']} | 1 Seite | {len(spec['text'].split())} Wörter")

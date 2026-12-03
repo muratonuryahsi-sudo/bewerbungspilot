@@ -269,6 +269,13 @@ def bauen(spec, E, root, info=None):
     bad = [k.decode() for k in (b"/URI", b"/Annots", b"/OpenAction") if k in raw] if not links else []
     if _seiten(pdf) != 1 or bad:
         raise CvFehler(f"Seiten={_seiten(pdf)} aktiv={bad}")
+    import ats
+    af, aw, ai = ats.pruefe(pdf, "cv", {"email": E.get("email", ""), "telefon": E.get("telefon", "")},
+                            spec.get("anzeige_begriffe"))
+    if af:
+        raise CvFehler("ATS: " + "; ".join(af))
+    if info is not None:
+        info["ats"] = aw + ai
     ziel_ordner = pathlib.Path(E.get("cv_ordner") or pathlib.Path(E["unterlagen_ordner"]) / "CV_pro_Stelle").expanduser()
     name = E.get("lebenslauf", "Lebenslauf.pdf") if lang == "de" else E.get("cv_en", "CV.pdf")
     ziel = ziel_ordner / spec["dir"] / name
@@ -288,6 +295,8 @@ if __name__ == "__main__":
         sys.exit(f"Fehler: {e}")
     print(f"ok {pdf.relative_to(ROOT)} | 1 Seite | Fokus: {', '.join(spec.get('fokus', [])) or '-'}")
     print("Treffer aus der Anzeige:", ", ".join(info["treffer"]) or "-")
+    for x in info.get("ats", []):
+        print("ATS:", x)
     for i, t in info["neu"].items():
         print(f"Neu formuliert ({i}):", *[f"\n  - {x}" for x in t])
     for g in info["gekuerzt"]:

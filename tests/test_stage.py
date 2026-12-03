@@ -32,6 +32,14 @@ class Stage(unittest.TestCase):
         stage.kopiere(self.E, U, [], "job1")
         self.assertEqual((U / "Lebenslauf.pdf").read_text(), "angepasst")
 
+    def test_ats_bericht_stoppt_cv_ohne_text(self):
+        U = self.t / ".upload"
+        stage.kopiere(self.E, U, [])
+        bericht, fehler = stage.pruefe_upload(U, {"email": "a@b.de", "telefon": ""})
+        self.assertGreaterEqual(fehler, 1)
+        self.assertIn("Lebenslauf.pdf: FEHLER", bericht)
+        self.assertIn("Noten.pdf: Warnungen", bericht)
+
 
 if __name__ == "__main__":
     unittest.main()
