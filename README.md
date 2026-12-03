@@ -155,6 +155,7 @@ Der Agent liest deinen Lebenslauf, baut daraus dein Profil, fragt nach deinen Su
 | `tools/cv.py` | Lebenslauf pro Stelle aus `cv_daten.json` |
 | `tools/interview.py` | Kontext für die Gesprächsvorbereitung bündeln |
 | `tools/track.py` | Tracker ändern (auch Notiz anhängen, Termin, Größe), Übersicht neu erzeugen |
+| `tools/anzeige_check.py` | Schützt vor versteckten Anweisungen und Betrug in Stellenanzeigen (läuft automatisch) |
 | `tools/ats.py` | Prüft PDFs so, wie ein Bewerberportal sie liest (läuft automatisch vor dem Upload) |
 | `tools/review.py` | Zweiter, unabhängiger Leser fürs Anschreiben (Gemini, Claude-Subagent oder Checkliste) |
 | `tools/rank.py` | Suchergebnisse prüfen, punkten, merken (nichts doppelt vorschlagen) |
