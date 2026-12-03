@@ -43,7 +43,7 @@ Danach einmal `python3 tools/nachfassen.py`. Nur wenn etwas fällig ist, eine Ze
    5. Das Tool schützt: Begriffe aus `anzeige_begriffe`, die nicht in `begriffe` stehen, und unbekannte Zahlen führen zu einem Fehler. Es nennt Treffer aus der Anzeige, neu formulierte Punkte und gekürzte Stellen. Alles gegen `profil.md` prüfen und der Person in 2–3 Zeilen zeigen (Schwerpunkte, neu formuliert, weggelassen).
    Der CV liegt in `bewerbungen/<dir>/cv.pdf`, `uebersicht.html` zeigt ihn mit.
 6. **Formular (wenn die Person "bewerben" sagt).** Vorher `portale.md` lesen.
-   - `python3 tools/stage.py <Anschreiben.pdf>` → Dateien liegen in `.upload/`. Mit angepasstem CV (Schritt 5) stattdessen `python3 tools/stage.py --cv <dir> <Anschreiben.pdf>`.
+   - `python3 tools/stage.py <Anschreiben.pdf>` → Dateien liegen in `.upload/`, danach ATS-Prüfung aller PDFs. ATS-Fehler vor dem Upload beheben, Warnungen der Person in einer Zeile nennen. Mit angepasstem CV (Schritt 5) stattdessen `python3 tools/stage.py --cv <dir> <Anschreiben.pdf>`.
    - Mit Browser: Cookies ablehnen, Felder aus dem Profil, zuerst Uploads, dann Textfelder, danach Werte per Formular-Scan (`tools/browser.js.md`) prüfen. Lebenslauf-Feld nur Lebenslauf, Rest einzeln. `maxLength` beachten.
    - Ohne Browser: Liste aller Felder mit fertigen Antworten zum Kopieren und die Dateiliste ausgeben. Die Person füllt selbst aus.
    - Login, Konto, Einwilligungen, CAPTCHA macht immer die Person.

@@ -57,6 +57,9 @@ class Analyse(unittest.TestCase):
             "Kenntnisse", "Skills")
         _, w, _ = a(text=en)
         self.assertFalse(hat(w, "Abschnitt"))
+        andere = CV.replace("Berufserfahrung", "Professional Experience").replace("Ausbildung", "Akademischer Werdegang")
+        _, w, _ = a(text=andere)
+        self.assertFalse(hat(w, "Abschnitt"))
 
     def test_datum(self):
         _, w, _ = a(text=CV.replace("01/2026 - heute", "01/2026 – 03/2026"))

@@ -10,8 +10,9 @@ MIN_ZEICHEN = 200
 MAX_BYTES = 2 * 1024 * 1024
 MAX_SEITEN = {"cv": 2, "anschreiben": 1}
 ABSCHNITTE = {
-    "Erfahrung": ("berufserfahrung", "praxiserfahrung", "erfahrung", "experience", "work experience", "employment"),
-    "Ausbildung": ("ausbildung", "bildung", "studium", "education"),
+    "Erfahrung": ("berufserfahrung", "praxiserfahrung", "erfahrung", "experience", "work experience",
+                  "professional experience", "employment"),
+    "Ausbildung": ("ausbildung", "bildung", "studium", "akademischer werdegang", "werdegang", "education"),
     "Kenntnisse": ("kenntnisse", "skills", "fähigkeiten", "qualifikationen"),
 }
 STRICHE = {"–": "U+2013", "—": "U+2014", "−": "U+2212"}
