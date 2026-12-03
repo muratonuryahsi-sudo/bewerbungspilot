@@ -13,6 +13,7 @@ Fehlt `einstellungen.json` oder steht dort `"eingerichtet": false`, dann ZUERST 
 - `skills/einrichtung/SKILL.md` – Ersteinrichtung Schritt für Schritt (Profil, Unterlagen, Werkzeuge).
 - `skills/bewerbung/SKILL.md` – Jobsuche, neue Stelle bewerten, Anschreiben, Formular, Tracker, Mail-Abgleich.
 - `skills/interview/SKILL.md` – Vorstellungsgespräch vorbereiten (Paket pro Stufe) und Probegespräch.
+- `skills/nachfassen/SKILL.md` – Nachfragen bei stillen Bewerbungen, alte als „keine Antwort“ abhaken, Ergebnis und Feedback festhalten.
 Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (beides Links auf `skills/`). Kennt dein Agent keine Skills, lies die Datei direkt, wenn die Person "einrichtung" oder "bewerbung" sagt oder einen Stellenlink schickt.
 
 ## Dateien
@@ -32,7 +33,8 @@ Claude Code findet sie unter `.claude/skills/`, Codex unter `.agents/skills/` (b
 - Alle persönlichen Dateien stehen in `.gitignore` und werden nie committet. Mit Datenordner außerhalb des Repos liegen sie gar nicht erst im Repo.
 
 ## Werkzeuge
-- `tools/track.py add|set|rm ...` – Tracker ändern und Übersicht neu erzeugen. Bei `add` den Ordner als 6. Argument mitgeben.
+- `tools/track.py add|set|rm|note|feld ...` – Tracker ändern und Übersicht neu erzeugen. Bei `add` den Ordner als 6. Argument mitgeben. `set` mit Notiz ersetzt sie, `note` hängt an. `feld` setzt `groesse` (startup|kmu|konzern), `termin` (Gesprächsdatum) oder `ordner`.
+- `tools/nachfassen.py` – listet fällige Nachfragen und Abhak-Kandidaten nach DACH-Fristen, schreibt nichts.
 - `tools/anschreiben.py <anschreiben_spec.json> [--force]` – Anschreiben prüfen (`tools/anschreiben_lint.py`: Floskeln, Gedankenstrich, Doppelpunkt, Platzhalter, Wortzahl, Firma, Zahlen), escapen, bauen (tectonic, 1 Seite, keine Links/aktiven Inhalte), PDF in den Unterlagen-Ordner legen. Fehler brechen ab, Warnungen nur zeigen.
 - `tools/cv.py <cv_spec.json>` – CV pro Stelle aus `cv_daten.json` bauen (Varianten und Stichpunkt-Auswahl nach Fokus-Tags und Begriffen aus der Anzeige, optional neu formulierte Texte aus den echten Fakten, Schutz gegen erfundene Begriffe und Zahlen, 1 Seite, DE/EN), nach `bewerbungen/<dir>/cv.pdf` und in `cv_ordner`.
 - `tools/stage.py [--cv <dir>] [Anschreiben.pdf]` / `tools/stage.py clean` – Uploads nach `.upload/` kopieren (mit `--cv` den CV dieser Stelle) / aufräumen.

@@ -17,7 +17,8 @@ Fähigkeiten aus `einstellungen.json` beachten: `browser`, `gmail`, `agy`. Ist e
 ## Mail-Abgleich (höchstens einmal pro Sitzung)
 - `gmail: true` → per Connector nach Mails seit dem letzten `update`-Datum suchen, z. B. `(Bewerbung OR application) after:JJJJ/MM/TT`. Snippet reicht meist.
 - `gmail: false` → fragen, ob Absagen, Eingangsbestätigungen oder Einladungen gekommen sind.
-Änderungen mit `tools/track.py set ...` eintragen. Nur die Änderungen in 1–3 Zeilen nennen.
+Änderungen mit `tools/track.py set ...` eintragen (Details mit `note` anhängen, Gesprächsdatum mit `feld ... termin`). Nur die Änderungen in 1–3 Zeilen nennen.
+Danach einmal `python3 tools/nachfassen.py`. Nur wenn etwas fällig ist, eine Zeile dazu und Skill `nachfassen` anbieten.
 
 ## Jobsuche
 1. Kriterien aus `profil.md` (Suchkriterien, Verfügbarkeit).
