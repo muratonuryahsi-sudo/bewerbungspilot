@@ -52,3 +52,11 @@ Vor jedem Formular hier nachsehen. Neue Erkenntnisse kurz ergänzen (ohne persö
 
 ## SAP
 - jobs.sap.com ist unvollständig, besser careers.sap.com/search/?q=...&locationsearch=...
+
+## SmartRecruiters (oneclick-ui, z. B. Sopra Steria)
+- Zwei Seiten. Seite 1 Persönliche Daten, Lebenslauf (Pflicht), Feld „Nachricht an das Hiring-Team“ ohne Zeichengrenze (Anschreiben-Text passt hinein). Seite 2 „Vorabfragen“ je nach Firma, dort „Zusätzliche Anhänge“ (mehrere Dateien in einem Input) und Datenschutz-Checkbox.
+- Alle Felder liegen in Shadow DOM (`spl-input`, `spl-dropzone`, `spl-dropdown-search`). Formular-Scan muss Shadow Roots durchlaufen, `find` sieht die Felder nicht.
+- Datei-Inputs aus dem Shadow DOM holen und in `document.body` hängen, sonst findet `find` sie nicht. Upload klappt danach normal.
+- Textfelder per nativem Setter plus `input`/`change` (composed) gehen. Stadt ist ein Autocomplete, tippen und Vorschlag anklicken. Zahlenfeld (Gehalt) per Setter wird zu 0, dort klicken, alles markieren, tippen.
+- Dropdowns (`spl-dropdown-search`) per Klick öffnen und Option anklicken.
+- Oben „Einfach Bewerben“-Dropzone für Lebenslauf-Parsing nicht nutzen, die Lebenslauf-Dropzone weiter unten ist die richtige.
