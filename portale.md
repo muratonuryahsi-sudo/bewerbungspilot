@@ -66,4 +66,5 @@ Vor jedem Formular hier nachsehen. Neue Erkenntnisse kurz ergänzen (ohne persö
 - Schritt 3 hat eigene Dropzones (Lebenslauf, Zeugnisse, Zertifikate, Aufenthaltstitel, Immatrikulation Pflicht). Jeder Upload öffnet ein JS-Alert, das erst mit Return geschlossen werden muss.
 - Kein Anschreiben-Feld, dafür Pflichtfragen (Zeitraum, Hochschule, Semester, Studiengang, Vertiefung, Studienende) und zwei Freitexte ohne Zeichengrenze.
 - Selects reagieren nicht auf den Value-Setter, `selectedIndex` setzen und `change` auslösen.
-- Nach "Einreichen" kann "offline-success" kommen (technischer Fehler, wird nachgereicht). Ohne Eingangsbestätigung nach 24 h an recruiting@enbw.com schreiben.
+- Nach "Einreichen" kann "offline-success" kommen (technischer Fehler, wird nachgereicht). Dann einfach erneut bewerben, ein zweiter Versuch landete auf `applythankyou?status=success` mit Bewerbungs-ID. Nur diese Seite zählt als eingegangen.
+- In Schritt 3 meldet das Lebenslauf-Feld "bereits hochgeladen", wenn der CV schon in Schritt 1 lag. Das reicht.
