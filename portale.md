@@ -60,3 +60,10 @@ Vor jedem Formular hier nachsehen. Neue Erkenntnisse kurz ergänzen (ohne persö
 - Textfelder per nativem Setter plus `input`/`change` (composed) gehen. Stadt ist ein Autocomplete, tippen und Vorschlag anklicken. Zahlenfeld (Gehalt) per Setter wird zu 0, dort klicken, alles markieren, tippen.
 - Dropdowns (`spl-dropdown-search`) per Klick öffnen und Option anklicken.
 - Oben „Einfach Bewerben“-Dropzone für Lebenslauf-Parsing nicht nutzen, die Lebenslauf-Dropzone weiter unten ist die richtige.
+
+## EnBW (careers.enbw.com, Phenom)
+- Drei Schritte. Lebenslauf-Upload ganz oben wird geparst und füllt Profil, Ausbildung und Berufserfahrung vor, Werte danach prüfen (Vorname, aktuelle Position, Abschlussart, Datumsformat MM/TT/JJJJ).
+- Schritt 3 hat eigene Dropzones (Lebenslauf, Zeugnisse, Zertifikate, Aufenthaltstitel, Immatrikulation Pflicht). Jeder Upload öffnet ein JS-Alert, das erst mit Return geschlossen werden muss.
+- Kein Anschreiben-Feld, dafür Pflichtfragen (Zeitraum, Hochschule, Semester, Studiengang, Vertiefung, Studienende) und zwei Freitexte ohne Zeichengrenze.
+- Selects reagieren nicht auf den Value-Setter, `selectedIndex` setzen und `change` auslösen.
+- Nach "Einreichen" kann "offline-success" kommen (technischer Fehler, wird nachgereicht). Ohne Eingangsbestätigung nach 24 h an recruiting@enbw.com schreiben.
